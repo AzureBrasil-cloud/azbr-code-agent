@@ -1,6 +1,8 @@
 ---
 name: grill-with-docs
 description: "Relentless design-tree interview to sharpen a plan, requirement, or architecture while simultaneously updating the project's ubiquitous glossary (CONTEXT.md) and recording Architecture Decision Records (docs/adr/) as decisions crystallize. User-invoked only — load only when explicitly requested by the user."
+argument-hint: "Describe the plan, feature, or architecture to grill and document"
+disable-model-invocation: true
 ---
 
 # Grill With Docs

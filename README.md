@@ -18,6 +18,7 @@ Every skill in [`skills/`](skills/) is standalone: you can copy a single folder 
 │   ├── grill-with-docs/         # Combined interview + inline CONTEXT.md & ADR authoring
 │   ├── task-planner-single-agent/ # Sequential task decomposition (SingleAgent mode)
 │   ├── task-planner-multi-agent/  # Specialist-routed task decomposition (MultiAgent mode)
+│   ├── create-devops-ticket/    # Self-contained backend/full-stack Azure DevOps ticket draft
 │   ├── figma-discovery/         # Extract Figma design specs into .figma-cache/
 │   ├── figma-refactor/          # Read-only delta plan: existing Vue UI vs. Figma discovery
 │   ├── primevue-component-build/# Build Vue 3 SFCs with PrimeVue 4, Tailwind v4 & Lucide
@@ -103,6 +104,7 @@ You can also simply copy any `skills/<name>/` folder by hand — no build step i
 | [`grill-with-docs`](skills/grill-with-docs/SKILL.md) | Combined design-tree interview + inline `CONTEXT.md` & `docs/adr/` creation (user-invoked) | Local interactive | None |
 | [`task-planner-single-agent`](skills/task-planner-single-agent/SKILL.md) | Break complex tasks into sequential subtasks for one agent on the main thread (`SingleAgent`) | Local or Worker | None |
 | [`task-planner-multi-agent`](skills/task-planner-multi-agent/SKILL.md) | Break complex tasks and route subtasks to discovered specialist agents (`MultiAgent`) | Local or Worker | None |
+| [`create-devops-ticket`](skills/create-devops-ticket/SKILL.md) | Draft a self-contained backend/full-stack ticket (`ticket-<slug>.md`) for AzBrCodeAgent or engineers | Local interactive | **Optional**: Azure DevOps MCP / `az devops` (for publishing) |
 
 ### Frontend Development (Vue 3 + PrimeVue 4 + Tailwind v4 + Lucide + ECharts)
 

@@ -13,6 +13,7 @@ The Worker only reacts to **work item tags**, **PR labels**, and **comments** â€
 One of the following Azure DevOps interfaces is required (configured and authenticated for your organization):
 
 1. **Azure DevOps MCP server** *(recommended)* â€” e.g. `@azure-devops/mcp` (`npx` / Node.js 22+) authenticated to your organization (`https://dev.azure.com/<your-org>`). Identify the server by its work-item and PR tools, regardless of server name.
+   - **Auth options:** `--authentication interactive` opens a browser login; if you already signed in via `az login`, `--authentication azcli` reuses your Azure CLI session.
 2. **Azure CLI (`az`) with the `azure-devops` extension** *(fallback / CLI-only environments)*:
    - `az extension add --name azure-devops`
    - `az login` (or `AZURE_DEVOPS_EXT_PAT`)

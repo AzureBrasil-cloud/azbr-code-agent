@@ -87,6 +87,17 @@
       }
     },
     {
+      "name": "create-devops-ticket",
+      "category": "planning",
+      "summary": "Draft a self-contained backend or full-stack Azure DevOps ticket (ticket-<slug>.md) ready for AzBrCodeAgent Worker or engineers, and optionally publish it.",
+      "worksWith": ["local"],
+      "requires": {
+        "mcpOptional": ["azure-devops"],
+        "cliOptional": ["az"],
+        "notes": "No dependencies for drafting ticket-<slug>.md locally. Optional Azure DevOps MCP or az devops CLI if publishing directly as a work item."
+      }
+    },
+    {
       "name": "figma-discovery",
       "category": "frontend",
       "summary": "Extract Figma node specs, screenshots, and token mappings into .figma-cache/ before writing frontend code.",

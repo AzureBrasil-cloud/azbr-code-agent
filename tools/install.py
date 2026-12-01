@@ -315,6 +315,24 @@ def cmd_validate(_args: argparse.Namespace) -> int:
                         f"Non-self-contained link in {md_file.relative_to(REPO_ROOT)}: ({raw_target}) escapes skills/{name}/"
                     )
 
+    # Validate all relative markdown links across root README.md and tools/**/*.md too.
+    for doc_file in [REPO_ROOT / "README.md", *sorted((REPO_ROOT / "tools").rglob("*.md"))]:
+        if not doc_file.exists():
+            continue
+        content = FENCED_CODE_RE.sub("", doc_file.read_text(encoding="utf-8"))
+        for match in MD_LINK_RE.finditer(content):
+            raw_target = match.group(1).strip()
+            if raw_target.startswith(("http://", "https://", "mailto:", "#")):
+                continue
+            target_path = raw_target.split("#", 1)[0]
+            if not target_path:
+                continue
+            resolved = (doc_file.parent / target_path).resolve()
+            if not resolved.exists():
+                errors.append(f"Broken link in {doc_file.relative_to(REPO_ROOT)}: ({raw_target})")
+            elif not resolved.is_relative_to(REPO_ROOT.resolve()):
+                errors.append(f"Escaping link in {doc_file.relative_to(REPO_ROOT)}: ({raw_target})")
+
     # Hygiene scan across all tracked-candidate repo files (exclude user.sandbox.md & this validator itself).
     scan_paths = list(SKILLS_DIR.rglob("*")) + list((REPO_ROOT / "tools").rglob("*")) + [REPO_ROOT / "README.md", CATALOG_FILE]
     this_file = Path(__file__).resolve()
