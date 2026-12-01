@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "primevue": {
+      "type": "local",
+      "command": "node",
+      "args": [
+        "<HOME>/mcp/primevue/node_modules/@primevue/mcp/dist/index.js"
+      ],
+      "tools": ["*"]
+    },
+    "figma": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "figma-developer-mcp",
+        "--stdio"
+      ],
+      "env": {
+        "FIGMA_API_KEY": "${FIGMA_API_KEY}"
+      },
+      "tools": ["*"]
+    }
+  }
+}

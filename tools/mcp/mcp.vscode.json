@@ -1,0 +1,31 @@
+{
+  "servers": {
+    "primevue": {
+      "command": "node",
+      "args": [
+        "<HOME>/mcp/primevue/node_modules/@primevue/mcp/dist/index.js"
+      ]
+    },
+    "figma-mcp": {
+      "type": "http",
+      "url": "https://mcp.figma.com/mcp"
+    },
+    "microsoft-learn": {
+      "type": "http",
+      "url": "https://learn.microsoft.com/api/mcp"
+    },
+    "playwright": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@0.0.82",
+        "--ignore-https-errors",
+        "--user-data-dir",
+        ".playwright-mcp/profile",
+        "--output-dir",
+        ".playwright-mcp/output"
+      ]
+    }
+  }
+}

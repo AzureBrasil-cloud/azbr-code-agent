@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "name": "azbr-code-agent-skills",
+  "description": "Consolidated, self-contained skills and tools for AzureBrasil Code Agent (AzBrCodeAgent) customers.",
+  "hosts": {
+    "copilot": ".github/skills",
+    "claude": ".claude/skills",
+    "opencode": ".opencode/skills",
+    "codex": ".agents/skills"
+  },
+  "skills": [
+    {
+      "name": "azbr-code-agent-flow",
+      "category": "operations",
+      "summary": "Orchestrate AzBrCodeAgent tickets, Grill interviews, plans, and PR code reviews in Azure DevOps (single or batch).",
+      "worksWith": ["local"],
+      "requires": {
+        "cliAny": ["az", "npx"],
+        "mcpOptional": ["azure-devops"],
+        "notes": "Requires either the Azure DevOps MCP (@azure-devops/mcp via npx/Node.js) or Azure CLI (az + azure-devops extension) authenticated to your Azure DevOps organization."
+      }
+    },
+    {
+      "name": "azbr-code-agent-debugger",
+      "category": "operations",
+      "summary": "Read-only diagnostics for AzBrCodeAgent Worker and Dashboard installations (local or over SSH): services, licenses, logs, workspaces, and Copilot CLI sessions.",
+      "worksWith": ["local"],
+      "requires": {
+        "cliOptional": ["ssh", "jq", "curl"],
+        "notes": "Runs locally on the Worker host or remotely via read-only SSH. jq is recommended for license state and Copilot CLI events.jsonl auditing."
+      }
+    },
+    {
+      "name": "azure-explore",
+      "category": "operations",
+      "summary": "Read-only Azure environment inspection via Azure CLI (az) correlated with official Microsoft Learn guidance.",
+      "worksWith": ["local", "worker"],
+      "requires": {
+        "cli": ["az"],
+        "mcpOptional": ["microsoft-learn"],
+        "notes": "Requires Azure CLI (az) signed in with read-only permissions (az login). Optional Microsoft Learn MCP for official docs lookup."
+      }
+    },
+    {
+      "name": "grilling",
+      "category": "planning",
+      "summary": "Relentless design-tree interview in rounds to resolve requirements and trade-offs before implementation.",
+      "worksWith": ["local"],
+      "requires": {
+        "notes": "No external dependencies."
+      }
+    },
+    {
+      "name": "domain-modeling",
+      "category": "planning",
+      "summary": "Build and sharpen a project's domain glossary (CONTEXT.md) and Architecture Decision Records (docs/adr/).",
+      "worksWith": ["local", "worker"],
+      "requires": {
+        "notes": "No external dependencies."
+      }
+    },
+    {
+      "name": "grill-with-docs",
+      "category": "planning",
+      "summary": "User-invoked design-tree interview that simultaneously updates CONTEXT.md and records approved ADRs under docs/adr/.",
+      "worksWith": ["local"],
+      "requires": {
+        "notes": "No external dependencies. Self-contained combination of grilling and domain-modeling."
+      }
+    },
+    {
+      "name": "task-planner-single-agent",
+      "category": "planning",
+      "summary": "Decompose complex tasks into ordered, non-overlapping subtasks executed sequentially on the main thread (AzBrCodeAgent SingleAgent mode).",
+      "worksWith": ["local", "worker"],
+      "requires": {
+        "notes": "No external dependencies."
+      }
+    },
+    {
+      "name": "task-planner-multi-agent",
+      "category": "planning",
+      "summary": "Decompose complex tasks and route non-overlapping subtasks to specialized custom agents discovered in the repository (AzBrCodeAgent MultiAgent mode).",
+      "worksWith": ["local", "worker"],
+      "requires": {
+        "notes": "No external dependencies. Discovers custom agents in the target repository or falls back to Default Agent."
+      }
+    },
+    {
+      "name": "figma-discovery",
+      "category": "frontend",
+      "summary": "Extract Figma node specs, screenshots, and token mappings into .figma-cache/ before writing frontend code.",
+      "worksWith": ["local", "worker"],
+      "requires": {
+        "mcp": ["figma"],
+        "cliOptional": ["node", "npx"],
+        "notes": "Requires a Figma MCP server in the session (remote OAuth for local IDEs, or figma-developer-mcp with FIGMA_API_KEY for headless AzBrCodeAgent Workers)."
+      }
+    },
+    {
+      "name": "figma-refactor",
+      "category": "frontend",
+      "summary": "Read-only delta plan comparing existing Vue components against a figma-discovery report.",
+      "worksWith": ["local", "worker"],
+      "requires": {
+        "cliOptional": ["node"],
+        "notes": "Consumes output from figma-discovery (.figma-cache/). Optionally runs npm run legacy:report if configured in the target project."
+      }
+    },
+    {
+      "name": "primevue-component-build",
+      "category": "frontend",
+      "summary": "Build or restyle Vue 3 SFC components with PrimeVue 4, design tokens, Tailwind CSS v4, and Lucide icons.",
+      "worksWith": ["local", "worker"],
+      "requires": {
+        "cli": ["node"],
+        "mcp": ["primevue"],
+        "notes": "Requires Node.js and PrimeVue MCP (@primevue/mcp) registered in the session to verify component props, slots, and pt sections."
+      }
+    },
+    {
+      "name": "echarts-chart-build",
+      "category": "frontend",
+      "summary": "Build or extend tree-shaken ECharts chart components using design tokens and responsive lifecycle patterns.",
+      "worksWith": ["local", "worker"],
+      "requires": {
+        "cli": ["node"],
+        "notes": "Requires Node.js and echarts installed in the target frontend project."
+      }
+    },
+    {
+      "name": "mobile-responsive",
+      "category": "frontend",
+      "summary": "Implement or review tablet and phone responsive layouts in a Vue 3 + PrimeVue + Tailwind v4 SPA.",
+      "worksWith": ["local", "worker"],
+      "requires": {
+        "notes": "No mandatory CLI dependencies. Pairs with frontend-visual-check for multi-viewport visual QA."
+      }
+    },
+    {
+      "name": "legacy-ui-migration",
+      "category": "frontend",
+      "summary": "Gradual, screen-by-screen migration off legacy UI libraries (Bootstrap, Webpixels, PrimeIcons) to PrimeVue + Tailwind + Lucide.",
+      "worksWith": ["local", "worker"],
+      "requires": {
+        "cliOptional": ["node"],
+        "notes": "Works standalone with bundled mapping reference; optionally integrates with npm run legacy:report / legacy:baseline if present in the target project."
+      }
+    },
+    {
+      "name": "frontend-visual-check",
+      "category": "frontend",
+      "summary": "Validate Vue renders against text requirements and optional Figma references with a Playwright visual harness and offline report.",
+      "worksWith": ["local", "worker"],
+      "requires": {
+        "cli": ["node", "npx"],
+        "mcpOptional": ["figma", "primevue", "playwright"],
+        "notes": "Requires Node.js and Playwright/Chromium in the target project's visual harness. Optional Figma, PrimeVue, and Playwright MCP servers."
+      }
+    },
+    {
+      "name": "create-frontend-ticket",
+      "category": "frontend",
+      "summary": "Draft a self-contained frontend ticket (ticket-frontend-<slug>.md) orchestrating implementation, visual QA, and bounded correction rounds.",
+      "worksWith": ["local"],
+      "requires": {
+        "mcpOptional": ["figma", "primevue"],
+        "notes": "Optional Figma MCP (when a Figma URL is supplied) and PrimeVue MCP (for API verification)."
+      }
+    },
+    {
+      "name": "create-frontend-devops-ticket",
+      "category": "frontend",
+      "summary": "Draft a frontend-only Azure DevOps ticket with implementation, visual QA, and bounded correction cycle.",
+      "worksWith": ["local"],
+      "requires": {
+        "mcpOptional": ["figma", "primevue", "azure-devops"],
+        "cliOptional": ["az"],
+        "notes": "Optional Figma and PrimeVue MCPs; Azure DevOps MCP or az devops CLI if publishing directly to Azure DevOps."
+      }
+    }
+  ]
+}

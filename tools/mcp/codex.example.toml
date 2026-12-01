@@ -1,0 +1,25 @@
+# OpenAI Codex MCP configuration template (copy to .codex/config.toml in your project).
+# Replace <YOUR_ADO_ORG> and <HOME> before use.
+
+[mcp_servers.azure-devops]
+command = "npx"
+args = ["-y", "@azure-devops/mcp", "<YOUR_ADO_ORG>", "--authentication", "interactive", "--domains", "core", "work", "work-items", "repositories"]
+startup_timeout_sec = 30
+
+[mcp_servers.microsoft-learn]
+url = "https://learn.microsoft.com/api/mcp"
+startup_timeout_sec = 30
+
+[mcp_servers.primevue]
+command = "node"
+args = ["<HOME>/mcp/primevue/node_modules/@primevue/mcp/dist/index.js"]
+startup_timeout_sec = 30
+
+[mcp_servers.figma-mcp]
+url = "https://mcp.figma.com/mcp"
+startup_timeout_sec = 30
+
+[mcp_servers.playwright]
+command = "npx"
+args = ["-y", "@playwright/mcp@0.0.82", "--ignore-https-errors", "--user-data-dir", ".playwright-mcp/profile", "--output-dir", ".playwright-mcp/output"]
+startup_timeout_sec = 60

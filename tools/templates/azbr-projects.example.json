@@ -1,0 +1,18 @@
+{
+  "$comment": "Optional non-secret project registry for azbr-code-agent-flow and azbr-code-agent-debugger. Copy to azbr-projects.json (git-ignored). NEVER store passwords, PATs, client secrets, or tokens in this file.",
+  "projects": {
+    "my-app": {
+      "azureDevOps": {
+        "organization": "https://dev.azure.com/your-organization",
+        "project": "Your Project",
+        "team": "Your Team",
+        "repository": "your-repo"
+      },
+      "worker": {
+        "sshTarget": "worker-user@your-worker-host",
+        "platformDir": "/opt/azbrcodeagent/my-app",
+        "os": "linux"
+      }
+    }
+  }
+}

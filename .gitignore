@@ -1,0 +1,14 @@
+# Local / temporary tool artifacts
+.figma-cache/
+.playwright-mcp/
+qa-results/
+.visual-baseline/
+.env
+.env.local
+azbr-projects.json
+
+# OS & Python
+.DS_Store
+__pycache__/
+*.py[cod]
+*.log
