@@ -13,6 +13,7 @@ Every skill in [`skills/`](skills/) is standalone: you can copy a single folder 
 │   ├── azbr-code-agent-flow/    # Operate AzBrCodeAgent tickets, Grills & PR reviews in Azure DevOps
 │   ├── azbr-code-agent-debugger/# Read-only diagnostics for Worker & Dashboard hosts (local / SSH)
 │   ├── azure-explore/           # Read-only Azure inspection via Azure CLI (az) + Microsoft Learn
+│   ├── agent-mode-migration/    # Switch a repository between MultiAgent and SingleAgent
 │   ├── grilling/                # Design-tree requirements interview in rounds
 │   ├── domain-modeling/         # Glossary (CONTEXT.md) + ADRs (docs/adr/)
 │   ├── grill-with-docs/         # Combined interview + inline CONTEXT.md & ADR authoring
@@ -93,6 +94,7 @@ You can also simply copy any `skills/<name>/` folder by hand — no build step i
 |---|---|---|---|
 | [`azbr-code-agent-flow`](skills/azbr-code-agent-flow/SKILL.md) | Start/answer Grills, approve plans, trigger coding (`Ready`), request PR reviews, unstick `Error` items (single or batch) | Local interactive | **Required**: Azure DevOps MCP (`@azure-devops/mcp` + Node.js/`npx`) **or** Azure CLI (`az` + `azure-devops` extension) |
 | [`azbr-code-agent-debugger`](skills/azbr-code-agent-debugger/SKILL.md) | Read-only diagnosis of Worker/Dashboard processes, license states & error codes, logs, workspaces, and Copilot CLI sessions | Local interactive | **Required**: Local shell or `ssh` (read-only). **Optional**: `jq`, `curl` |
+| [`agent-mode-migration`](skills/agent-mode-migration/SKILL.md) | Switch a repository between MultiAgent (custom agents) and SingleAgent (skills on the main thread), in either direction, across all four hosts | Local or Worker | None |
 | [`azure-explore`](skills/azure-explore/SKILL.md) | Read-only inspection of live Azure resources correlated with official Microsoft documentation | Local or Worker | **Required**: Azure CLI (`az`, signed in with read-only RBAC). **Optional**: Microsoft Learn MCP |
 
 ### Design & Planning
@@ -119,6 +121,20 @@ You can also simply copy any `skills/<name>/` folder by hand — no build step i
 | [`frontend-visual-check`](skills/frontend-visual-check/SKILL.md) | Playwright visual comparison (`previous × current × Figma`) and offline report | Local or Worker | **Required**: Node.js, Playwright + Chromium, visual harness scripts. **Optional**: Figma, PrimeVue, Playwright MCPs |
 | [`create-frontend-ticket`](skills/create-frontend-ticket/SKILL.md) | Draft a local `ticket-frontend-<slug>.md` with bounded implement → QA → fix cycle | Local interactive | **Optional**: Figma MCP, PrimeVue MCP |
 | [`create-frontend-devops-ticket`](skills/create-frontend-devops-ticket/SKILL.md) | Draft a frontend-only Azure DevOps ticket with bounded implement → QA → fix cycle | Local interactive | **Optional**: Figma MCP, PrimeVue MCP, Azure DevOps MCP / `az devops` |
+
+## Switching Execution Mode (MultiAgent ↔ SingleAgent)
+
+Install [`agent-mode-migration`](skills/agent-mode-migration/SKILL.md) in the repository (`--skills agent-mode-migration --host all`), then run one prompt, locally or as an AzBrCodeAgent ticket:
+
+```text
+Use the agent-mode-migration skill to migrate this repository to SingleAgent.
+```
+
+```text
+Use the agent-mode-migration skill to migrate this repository to MultiAgent.
+```
+
+The skill inventories every host, shows the agent ↔ skill mapping for approval (in a Worker ticket it goes to the delivery summary), migrates agents, skills, root instructions, the task planner and every routing reference, and verifies the result. Afterwards, set the same mode on the Worker (`Copilot__AgentExecutionFlow=SingleAgent` or `MultiAgent` in its `.env`) and restart it: the repository and the Worker must run the same mode.
 
 ## MCP Configuration
 

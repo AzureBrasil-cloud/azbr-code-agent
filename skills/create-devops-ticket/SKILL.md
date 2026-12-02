@@ -16,6 +16,7 @@ Writes a self-contained `ticket-<kebab-slug>.md` in the repository root designed
 - **Optional for publishing to Azure DevOps:**
   - **Azure DevOps MCP** (`@azure-devops/mcp`) **or** Azure CLI (`az` + `azure-devops` extension), authenticated to your organization.
   - Never guess or hardcode the Azure DevOps organization, project, or team Area Path — resolve them from user input, project docs, `azbr-projects.json`, or ask the user.
+  - **MCP selection:** use the Azure DevOps server that answers in this session, from the repository or the global config; one that needs sign-in counts as unavailable when another answers (or use `az`).
 
 ## Prime Directive — The Ticket Is the Source of Truth
 

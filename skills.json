@@ -42,6 +42,15 @@
       }
     },
     {
+      "name": "agent-mode-migration",
+      "category": "operations",
+      "summary": "Migrate a repository's agent setup between MultiAgent (custom agents as subagents) and SingleAgent (skills on the main thread), in either direction, across Copilot, Claude Code, OpenCode and Codex.",
+      "worksWith": ["local", "worker"],
+      "requires": {
+        "notes": "No external dependencies. Edits repository configuration only; the operator then sets Copilot__AgentExecutionFlow on the Worker and restarts it."
+      }
+    },
+    {
       "name": "grilling",
       "category": "planning",
       "summary": "Relentless design-tree interview in rounds to resolve requirements and trade-offs before implementation.",

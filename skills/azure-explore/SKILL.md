@@ -10,7 +10,7 @@ Inspect live Azure infrastructure strictly **read-only** via Azure CLI (`az`) an
 ## Prerequisites & Dependencies
 
 - **Required:** Azure CLI (`az`) installed on `PATH` and authenticated (`az login` or workload/service-principal identity) with read-only permissions (e.g. `Reader`) on the target subscription/resource group.
-- **Optional:** Microsoft Learn MCP server (`https://learn.microsoft.com/api/mcp`) for up-to-date official Azure docs, SKUs, limits, and configuration guidance.
+- **Optional:** Microsoft Learn MCP server (`https://learn.microsoft.com/api/mcp`) for up-to-date official Azure docs, SKUs, limits, and configuration guidance. Use whichever Microsoft Learn server answers in this session (repository or global config), identified by its tools.
 
 Before querying, verify Azure CLI availability and active context (`az account show --query "{name:name, id:id, tenantId:tenantId, user:user.name}" -o json`). If `az` is missing or not logged in, stop and report the exact prerequisite needed.
 

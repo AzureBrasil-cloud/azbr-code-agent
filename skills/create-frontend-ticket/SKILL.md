@@ -13,6 +13,7 @@ Writes a self-contained `ticket-frontend-<kebab-slug>.md` in the repository root
 - **Optional:**
   - **Figma MCP** (when a Figma URL is provided — identify by tools, never by server name).
   - **PrimeVue MCP** (`@primevue/mcp`) to verify selected component APIs during discovery.
+  - **MCP selection:** for each MCP type, use the server that answers in this session, from the repository or the global config; one that needs sign-in counts as unavailable when another answers.
   - **Visual QA harness** (`{app}/visual/`) and **legacy baseline** (`legacy-baseline.json`) if present in the target project — adapt or note missing stages explicitly under **Observations**.
 
 ## 1. Discover

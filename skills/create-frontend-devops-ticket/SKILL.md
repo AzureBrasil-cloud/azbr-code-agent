@@ -16,6 +16,7 @@ Writes a self-contained `ticket-frontend-<kebab-slug>.md` in the repository root
 - **Optional for publishing to Azure DevOps:**
   - **Azure DevOps MCP** (`@azure-devops/mcp`) **or** Azure CLI (`az` + `azure-devops` extension), configured for the customer's organization.
   - Never hardcode or guess the Azure DevOps organization, project, or team Area Path — read them from project instructions, `azbr-projects.json`, or ask the user.
+- **MCP selection:** for each MCP type (Figma, PrimeVue, Azure DevOps), use the server that answers in this session, from the repository or the global config; one that needs sign-in counts as unavailable when another answers.
 
 ## 1. Discover
 

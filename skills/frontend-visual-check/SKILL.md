@@ -15,6 +15,7 @@ Owns **visual test scaffolding, capture, classification, and QA reporting** only
   - **Figma MCP** — when validating against a Figma URL and `.figma-cache/` lacks needed assets/specs.
   - **PrimeVue MCP** — for verifying PrimeVue component/token mappings.
   - **Playwright MCP** — optional live-app round-trip checks against `{dev-url}` when a real backend is required.
+- **MCP selection:** for each MCP type, use the server that answers in this session, from the repository or the global config. One that needs sign-in counts as unavailable when another answers; in unattended runs (AzBrCodeAgent Worker: global, non-OAuth servers only) never request or wait for a login.
 
 If the target repository does not yet have a Playwright visual harness installed under `{app}/visual/`, report the missing prerequisite (`BLOCKED`) and list the exact setup needed (or fall back to Playwright MCP live-app inspection only if the user explicitly asks for live checks).
 
@@ -24,7 +25,7 @@ Read [references/harness-contract.md](references/harness-contract.md) (and `{app
 
 1. **Require explicit scope.** You need both requirements **and** a delivery summary (`arquivos`, `componentes`, `estados`, `larguras`, optional `figma`, `lacunas`) or a changed-file list. Missing scope → `BLOCKED`.
 2. **With Figma:** inspect `.figma-cache/<fileKey>/<node>/` first (usually populated by `figma-discovery`); call Figma MCP only for missing data. Reuse existing `visual/references/<id>.png` + `<id>.figma.json` for the same node.
-   - Save reference PNG at the scenario's DPR cropped to `captureSelector`, and `<id>.figma.json` matching the harness's `FigmaSpec` schema; set `figmaNode`.
+   - Save reference PNG (Figma `get_screenshot`, or `download_figma_images` / the cache `screenshot.png` with an API-key Figma server) at the scenario's DPR cropped to `captureSelector`, and `<id>.figma.json` matching the harness's `FigmaSpec` schema; set `figmaNode`.
    - Expected values come **only** from Figma, never from the current DOM. Never promote a render to a reference.
    - Verify PrimeVue mappings via PrimeVue MCP when available; report as blocked if unavailable and required.
    - Missing required Figma access → `BLOCKED`.

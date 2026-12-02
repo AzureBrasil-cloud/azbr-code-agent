@@ -21,9 +21,10 @@ Output is a **discovery report**, not code. Hand it to `figma-refactor` (for exi
 | Named variables | `get_variable_defs` | Not available |
 | Image / asset export | `get_screenshot` | `download_figma_images` |
 
-- If the server requires `create_session` first, call it.
+- **MCP selection:** use the Figma server that answers in this session, from the repository or the global config. One that needs sign-in counts as unavailable when another answers; in unattended runs (AzBrCodeAgent Worker: global, non-OAuth servers only) never request or wait for a login.
+- If the server requires `create_session` first, call it. `download_figma_images`: `localPath` = the node's cache folder, file name `screenshot.png`.
 - With the API-key server, `variables.json` cannot be produced and colors arrive as raw values: map them to tokens by value and list any unresolved color under **open questions**.
-- If **no Figma MCP tool** is available in the session, stop and report the missing prerequisite — never proceed from memory or invent values. On auth/permission errors, stop and report them clearly.
+- No Figma server answers: stop and report it as `BLOCKED` — never proceed from memory or invent values.
 
 ## Project Context Discovery
 
@@ -43,6 +44,7 @@ Every node is pulled through Figma MCP **once** and reused across agents and cor
 | `screenshot.png` | `get_screenshot` or image exported via `download_figma_images` |
 | `meta.json` | `{ "url", "nodeId", "name", "fetchedAt" }` |
 
+- A missing `.figma-cache/` is normal (git-ignored, fresh clones): create it.
 - Check the cache before calling Figma MCP. If `discovery.md` exists and the user has not indicated the design changed, reuse it and pull only missing child nodes.
 - After Step 8, write the cache folder and pass its path downstream instead of pasting raw MCP output.
 - Refresh (delete and re-fetch) only when the user says the Figma design changed or the cached node differs from the requested node.

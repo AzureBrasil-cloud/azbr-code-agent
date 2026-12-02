@@ -19,6 +19,8 @@ One of the following Azure DevOps interfaces is required (configured and authent
    - `az login` (or `AZURE_DEVOPS_EXT_PAT`)
    - `az devops configure --defaults organization=https://dev.azure.com/<org> project=<project>`
 
+**MCP selection:** use the Azure DevOps server that answers in this session, from the repository or the global config; one that needs sign-in counts as unavailable when another answers (or `az` works).
+
 If neither the Azure DevOps MCP tools nor an authenticated `az devops` CLI is available, stop and tell the user how to enable or authenticate one of them. Never guess ticket state or fabricate responses.
 
 ## First: identify the organization and project

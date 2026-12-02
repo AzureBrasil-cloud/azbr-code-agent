@@ -11,6 +11,7 @@ Implements or updates Vue 3 + TypeScript SFCs using PrimeVue 4, Tailwind CSS v4 
 ## Prerequisites & Dependencies
 
 - **Required:** Node.js (to run the project's type-check, convention check, and Vite build) and a **PrimeVue MCP server** (`@primevue/mcp`) available in the session to verify component props, slots, events, and `pt` (PassThrough) section names. Identify the server **by its tools, never by server name**.
+- **MCP selection:** use the PrimeVue server that answers in this session, from the repository or the global config. One that fails to start or needs sign-in counts as unavailable when another answers; in unattended runs (AzBrCodeAgent Worker: global servers only) never request or wait for a login.
 - If no PrimeVue MCP is available in the session, explicitly report PrimeVue API verification as **blocked** — never guess `pt` section names or claim they were verified.
 - **Optional companion skills:** `figma-discovery`, `figma-refactor`, `echarts-chart-build`, `mobile-responsive`, `legacy-ui-migration`.
 
