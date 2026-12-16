@@ -27,8 +27,7 @@ Every skill in [`skills/`](skills/) is standalone: you can copy a single folder 
 │   ├── mobile-responsive/       # Tablet & phone responsive layouts
 │   ├── legacy-ui-migration/     # Screen-by-screen migration off Bootstrap / Webpixels / PrimeIcons
 │   ├── frontend-visual-check/   # Playwright visual QA & offline comparison report
-│   ├── create-frontend-ticket/  # Local frontend ticket + implement/QA/fix loop
-│   └── create-frontend-devops-ticket/ # Azure DevOps frontend ticket + implement/QA/fix loop
+│   └── create-frontend-devops-ticket/ # Frontend ticket (+ optional Azure DevOps publish) + implement/QA/fix loop
 └── tools/
     ├── install.py               # Cross-platform CLI: list, check prerequisites, install, validate
     ├── mcp/                     # Ready-to-use MCP templates (local IDE + headless Worker)
@@ -119,8 +118,7 @@ You can also simply copy any `skills/<name>/` folder by hand — no build step i
 | [`mobile-responsive`](skills/mobile-responsive/SKILL.md) | Tablet and phone responsive layouts and touch-target verification | Local or Worker | None (optional Playwright visual harness) |
 | [`legacy-ui-migration`](skills/legacy-ui-migration/SKILL.md) | Screen-by-screen removal of Bootstrap, Webpixels, and PrimeIcons | Local or Worker | **Optional**: Node.js (`legacy-baseline.json` / `check-conventions`) |
 | [`frontend-visual-check`](skills/frontend-visual-check/SKILL.md) | Playwright visual comparison (`previous × current × Figma`) and offline report | Local or Worker | **Required**: Node.js, Playwright + Chromium, visual harness scripts. **Optional**: Figma, PrimeVue, Playwright MCPs |
-| [`create-frontend-ticket`](skills/create-frontend-ticket/SKILL.md) | Draft a local `ticket-frontend-<slug>.md` with bounded implement → QA → fix cycle | Local interactive | **Optional**: Figma MCP, PrimeVue MCP |
-| [`create-frontend-devops-ticket`](skills/create-frontend-devops-ticket/SKILL.md) | Draft a frontend-only Azure DevOps ticket with bounded implement → QA → fix cycle | Local interactive | **Optional**: Figma MCP, PrimeVue MCP, Azure DevOps MCP / `az devops` |
+| [`create-frontend-devops-ticket`](skills/create-frontend-devops-ticket/SKILL.md) | Draft a frontend-only ticket (`ticket-frontend-<slug>.md`) with bounded implement → QA → fix cycle; optionally publish to Azure DevOps | Local interactive | **Optional**: Figma MCP, PrimeVue MCP, Azure DevOps MCP / `az devops` |
 
 ## Switching Execution Mode (MultiAgent ↔ SingleAgent)
 

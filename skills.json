@@ -179,24 +179,14 @@
       }
     },
     {
-      "name": "create-frontend-ticket",
-      "category": "frontend",
-      "summary": "Draft a self-contained frontend ticket (ticket-frontend-<slug>.md) orchestrating implementation, visual QA, and bounded correction rounds.",
-      "worksWith": ["local"],
-      "requires": {
-        "mcpOptional": ["figma", "primevue"],
-        "notes": "Optional Figma MCP (when a Figma URL is supplied) and PrimeVue MCP (for API verification)."
-      }
-    },
-    {
       "name": "create-frontend-devops-ticket",
       "category": "frontend",
-      "summary": "Draft a frontend-only Azure DevOps ticket with implementation, visual QA, and bounded correction cycle.",
+      "summary": "Draft a self-contained frontend ticket (ticket-frontend-<slug>.md) with implementation, visual QA, and a bounded correction cycle; optionally publish it to Azure DevOps.",
       "worksWith": ["local"],
       "requires": {
         "mcpOptional": ["figma", "primevue", "azure-devops"],
         "cliOptional": ["az"],
-        "notes": "Optional Figma and PrimeVue MCPs; Azure DevOps MCP or az devops CLI if publishing directly to Azure DevOps."
+        "notes": "Drafting needs no tools. Optional Figma MCP (when a Figma URL is supplied) and PrimeVue MCP (API verification); Azure DevOps MCP or az devops CLI only if publishing the work item."
       }
     }
   ]
