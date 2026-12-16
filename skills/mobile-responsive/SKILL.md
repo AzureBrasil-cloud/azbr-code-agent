@@ -42,4 +42,4 @@ Inspect the repository's frontend rules (if present, e.g. `frontend.instructions
 
 ## Output
 
-Report the affected widths, any structural swaps, the chosen phone table strategy, and the covered states. Delegate screenshot capture and touch-target verification to `frontend-visual-check` (`responsiveCheck: { minTouchTarget: 44 }`).
+Report the affected widths, any structural swaps, the chosen phone table strategy, and the covered states. Capture and touch-target measurement belong to the `frontend-qa` stage, through `frontend-visual-check` (`responsiveCheck: { minTouchTarget: 44 }` on the scenarios).

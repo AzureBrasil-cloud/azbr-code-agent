@@ -8,9 +8,9 @@ Several consolidated skills rely on MCP servers. Every skill follows the **by-ca
 |---|---|---|---|
 | **Azure DevOps** (`@azure-devops/mcp`) | `azbr-code-agent-flow`, `create-devops-ticket`, `create-frontend-devops-ticket` | `mcp.local.json` (`--authentication interactive`, or `--authentication azcli` to reuse `az login`) | Not needed (Worker uses its Entra App Registration) |
 | **Microsoft Learn** (`https://learn.microsoft.com/api/mcp`) | `azure-explore` | Remote HTTP (no auth needed) | Remote HTTP (optional) |
-| **Figma** | `figma-discovery`, `frontend-visual-check`, `create-frontend-*` | Remote OAuth (`https://mcp.figma.com/mcp`) or API-key server | **API-key only** (`figma-developer-mcp` with `FIGMA_API_KEY`, globally in `~/.copilot/mcp-config.json`) |
-| **PrimeVue** (`@primevue/mcp`) | `primevue-component-build`, `frontend-visual-check`, `create-frontend-*` | Global user-scope install (recommended) or IDE config | **Global only** (`~/.copilot/mcp-config.json` — never in repo `.mcp.json`) |
-| **Playwright** (`@playwright/mcp`) | `frontend-visual-check` *(optional live checks)* | `npx @playwright/mcp` | `npx @playwright/mcp` |
+| **Figma** | `figma-discovery`, `frontend-qa`, `frontend-visual-check`, `create-frontend-*` | Remote OAuth (`https://mcp.figma.com/mcp`) or API-key server | **API-key only** (`figma-developer-mcp` with `FIGMA_API_KEY`, globally in `~/.copilot/mcp-config.json`) |
+| **PrimeVue** (`@primevue/mcp`) | `primevue-component-build` (via `frontend-development`), `frontend-qa`, `frontend-visual-check`, `create-frontend-*` | Global user-scope install (recommended) or IDE config | **Global only** (`~/.copilot/mcp-config.json` — never in repo `.mcp.json`) |
+| **Playwright** (`@playwright/mcp`) | `frontend-qa`, `frontend-visual-check` *(optional live checks)* | `npx @playwright/mcp` | `npx @playwright/mcp` |
 
 ## Important Rule: Avoid Workspace Shadowing
 

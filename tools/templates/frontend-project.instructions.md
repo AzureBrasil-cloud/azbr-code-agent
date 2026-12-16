@@ -21,6 +21,11 @@ applyTo: "app/**"
 | Business timezone for dates | `UTC` |
 | Figma file(s) | `<file name / URL>` |
 | Ticket system | `<Azure DevOps org + project, or local ticket-frontend-*.md>` |
+| Tickets folder (versioned `ticket-frontend-*.md`) | `docs/tickets/` *(or repository root)* |
+| Visual regression suite (owned by `frontend-development`) | `none` *(or e.g. `{app}/visual/` — `npm run visual` / `npm run visual:update`)* |
+| Visual QA harness folder (`{qa-harness}`, owned by `frontend-qa`) | `{app}/visual/` *(use `{app}/visual-qa/` when the regression suite already lives in `visual/`)* |
+| Visual QA script prefix (`{qa}`) | `visual` *(→ `npm run visual:compare`; use `qa` → `npm run qa:compare` with `visual-qa/`)* |
+| Convention / legacy check | `none` *(or e.g. `npm run check:conventions`)* |
 | Docs / knowledge folder | `none` *(or path)* |
 
 ## Shared Project Building Blocks

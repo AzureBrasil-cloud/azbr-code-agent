@@ -20,12 +20,14 @@ Every skill in [`skills/`](skills/) is standalone: you can copy a single folder 
 │   ├── task-planner-single-agent/ # Sequential task decomposition (SingleAgent mode)
 │   ├── task-planner-multi-agent/  # Specialist-routed task decomposition (MultiAgent mode)
 │   ├── create-devops-ticket/    # Self-contained backend/full-stack Azure DevOps ticket draft
+│   ├── frontend-development/    # Implementation stage entry point: workflow, feature loop, verification, correction mode
 │   ├── figma-discovery/         # Extract Figma design specs into .figma-cache/
 │   ├── figma-refactor/          # Read-only delta plan: existing Vue UI vs. Figma discovery
 │   ├── primevue-component-build/# Build Vue 3 SFCs with PrimeVue 4, Tailwind v4 & Lucide
 │   ├── echarts-chart-build/     # Tree-shaken, theme-aware ECharts components
 │   ├── mobile-responsive/       # Tablet & phone responsive layouts
 │   ├── legacy-ui-migration/     # Screen-by-screen migration off Bootstrap / Webpixels / PrimeIcons
+│   ├── frontend-qa/             # QA stage: verdict, write scope & 3-round cap (runs frontend-visual-check)
 │   ├── frontend-visual-check/   # Playwright visual QA & offline comparison report
 │   └── create-frontend-devops-ticket/ # Frontend ticket (+ optional Azure DevOps publish) + implement/QA/fix loop
 └── tools/
@@ -109,16 +111,20 @@ You can also simply copy any `skills/<name>/` folder by hand — no build step i
 
 ### Frontend Development (Vue 3 + PrimeVue 4 + Tailwind v4 + Lucide + ECharts)
 
+Frontend work runs as two separate stages: **implementation** (`frontend-development`, which loads the build skills) and **QA** (`frontend-qa`, which runs `frontend-visual-check`), with at most three correction rounds and a final code review. The implementation stage never runs QA; the QA stage never fixes code.
+
 | Skill | Use for | Environment | Required / Optional Dependencies |
 |---|---|---|---|
+| [`frontend-development`](skills/frontend-development/SKILL.md) | Entry point of the implementation stage: baseline, two analogs, feature loop (endpoint per displayed state), verification with golden-path walk, delivery summary, correction mode after QA; bundles a frontend review checklist | Local or Worker | **Required**: Node.js. Loads the build skills below per part |
 | [`figma-discovery`](skills/figma-discovery/SKILL.md) | Extract Figma node specs & screenshots into `.figma-cache/` and map to design tokens | Local or Worker | **Required**: Figma MCP (OAuth remote for local, `figma-developer-mcp` + `FIGMA_API_KEY` for headless Worker) |
 | [`figma-refactor`](skills/figma-refactor/SKILL.md) | Read-only comparison and delta plan between existing UI and a Figma discovery report | Local or Worker | **Optional**: `.figma-cache/`, Node.js (`npm run legacy:report`) |
 | [`primevue-component-build`](skills/primevue-component-build/SKILL.md) | Build/restyle Vue 3 SFCs with PrimeVue 4, design tokens, Tailwind v4, and Lucide | Local or Worker | **Required**: Node.js, PrimeVue MCP (`@primevue/mcp`) |
 | [`echarts-chart-build`](skills/echarts-chart-build/SKILL.md) | Build tree-shaken, theme-aware ECharts components | Local or Worker | **Required**: Node.js, `echarts` in target app |
 | [`mobile-responsive`](skills/mobile-responsive/SKILL.md) | Tablet and phone responsive layouts and touch-target verification | Local or Worker | None (optional Playwright visual harness) |
 | [`legacy-ui-migration`](skills/legacy-ui-migration/SKILL.md) | Screen-by-screen removal of Bootstrap, Webpixels, and PrimeIcons | Local or Worker | **Optional**: Node.js (`legacy-baseline.json` / `check-conventions`) |
+| [`frontend-qa`](skills/frontend-qa/SKILL.md) | QA stage after implementation: inputs, write scope, PASS/FAIL/BLOCKED verdict, report, 3-round correction cap; never edits production code | Local or Worker | **Required**: `frontend-visual-check` + its harness. **Optional**: Figma, PrimeVue, Playwright MCPs |
 | [`frontend-visual-check`](skills/frontend-visual-check/SKILL.md) | Playwright visual comparison (`previous × current × Figma`) and offline report | Local or Worker | **Required**: Node.js, Playwright + Chromium, visual harness scripts. **Optional**: Figma, PrimeVue, Playwright MCPs |
-| [`create-frontend-devops-ticket`](skills/create-frontend-devops-ticket/SKILL.md) | Draft a frontend-only ticket (`ticket-frontend-<slug>.md`) with bounded implement → QA → fix cycle; optionally publish to Azure DevOps | Local interactive | **Optional**: Figma MCP, PrimeVue MCP, Azure DevOps MCP / `az devops` |
+| [`create-frontend-devops-ticket`](skills/create-frontend-devops-ticket/SKILL.md) | Draft a versioned frontend-only ticket (`ticket-frontend-<slug>.md`, tickets folder) with a feature-loop table and a bounded `frontend-development` → `frontend-qa` → fix cycle closed by a code review; optionally publish to Azure DevOps | Local interactive | **Optional**: Figma MCP, PrimeVue MCP, Azure DevOps MCP / `az devops` |
 
 ## Switching Execution Mode (MultiAgent ↔ SingleAgent)
 

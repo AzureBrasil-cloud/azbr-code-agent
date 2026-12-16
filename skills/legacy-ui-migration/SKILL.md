@@ -82,6 +82,6 @@ Never raise a baseline count or add a file to the baseline to bypass a failure. 
 Only when a library reaches **0 usages** across the entire codebase:
 1. Remove global imports, `<link>`/`<script>` tags, cascade-layer wrappers, and npm packages (`bootstrap`, `@popperjs/core`, `@webpixels/css`, `primeicons`, etc.).
 2. Run `npm run verify` and visually re-check already-migrated screens (removing base resets can shift typography/spacing).
-3. Remove the library from the visual QA harness setup (e.g. `visual/app-setup.ts`), if used.
+3. Remove the library from the visual QA harness setup (e.g. `{qa-harness}/app-setup.ts`) and the regression suite setup, if used.
 4. Update or remove `legacy-baseline.json` once all legacy debt reaches zero.
 5. Update project frontend instructions/docs to record the library as retired.

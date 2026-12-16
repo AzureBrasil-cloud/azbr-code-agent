@@ -107,6 +107,16 @@
       }
     },
     {
+      "name": "frontend-development",
+      "category": "frontend",
+      "summary": "Entry point of the frontend implementation stage: baseline, two analogs, feature loop (endpoint per displayed state), verification with golden-path walk, delivery summary, and correction mode after QA; routes to the build skills.",
+      "worksWith": ["local", "worker"],
+      "requires": {
+        "cli": ["node"],
+        "notes": "Requires Node.js and the target app's verify/type-check/lint/build scripts. Loads primevue-component-build (PrimeVue MCP), figma-*, mobile-responsive, echarts-chart-build and legacy-ui-migration per part. Bundles a frontend review checklist."
+      }
+    },
+    {
       "name": "figma-discovery",
       "category": "frontend",
       "summary": "Extract Figma node specs, screenshots, and token mappings into .figma-cache/ before writing frontend code.",
@@ -165,6 +175,17 @@
       "requires": {
         "cliOptional": ["node"],
         "notes": "Works standalone with bundled mapping reference; optionally integrates with npm run legacy:report / legacy:baseline if present in the target project."
+      }
+    },
+    {
+      "name": "frontend-qa",
+      "category": "frontend",
+      "summary": "QA stage after frontend-development: accepts or rejects a delivery against requirements and optional Figma via frontend-visual-check, with a fixed write scope, PASS/FAIL/BLOCKED verdict and a 3-round correction cap. Never edits production code.",
+      "worksWith": ["local", "worker"],
+      "requires": {
+        "cli": ["node", "npx"],
+        "mcpOptional": ["figma", "primevue", "playwright"],
+        "notes": "Requires the frontend-visual-check skill and its Playwright visual QA harness in the target app."
       }
     },
     {

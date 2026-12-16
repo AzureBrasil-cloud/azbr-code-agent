@@ -27,9 +27,13 @@ Owns **read-only design delta analysis**. Consumes a `figma-discovery` report (o
    - `create` (new component)
    - `replace` (legacy library usage → PrimeVue + Tailwind + Lucide)
    - `remove` (from this view only)
-   Removing a node from a Figma frame **never** authorizes deleting a shared component or breaking unrelated consumers.
-4. **Record integration gaps (`lacunas`).** Missing backend fields, endpoints, or interactions become explicit gaps. Figma sample text is never an API contract; preserve real API data, server-side pagination, and loading/empty/error handling.
-5. **Flag deviations.** Whenever matching Figma verbatim would break an existing contract or shared component, list it as an open question for the user rather than making a silent compromise.
+   Removing a node from a Figma frame **never** authorizes deleting a shared component or breaking unrelated consumers. A change to a shared component is its own row, listing its consumers (blast radius) and, if the project has a visual regression suite, the case that guards it.
+4. **Record integration gaps (`lacunas`).** Missing backend fields, endpoints, or interactions become explicit gaps. Figma sample text is never an API contract; a displayed value with no endpoint is a blocking gap of the feature loop (`frontend-development`), not a TODO. Preserve real API data, server-side pagination, and loading/empty/error handling.
+5. **Icons to Lucide, screen by screen.** If the files in scope still use a legacy icon set (bootstrap-icons, PrimeIcons, an icon font) while the design system uses Lucide, every icon in scope becomes a `replace` row: the Lucide name taken from the Figma, or — when the Figma does not show it — from the project's mapping (or `legacy-ui-migration`'s mapping table), flagging that pair in `lacunas` as unconfirmed.
+   - Include the icons the scope reaches indirectly: props and constants (icon class strings, row-action arrays), HTML strings, CSS targeting icon classes, and test/regression selectors on them.
+   - List the new entries for the project's icon registry or wrapper component, if it has one (e.g. a typed `icons.ts` behind an `AppIcon` component).
+   - State the expected drop in legacy icon usages per file (from the project's legacy report, if any); the change re-records that baseline downward in the same PR. Icons outside the scope stay untouched.
+6. **Flag deviations.** Whenever matching Figma verbatim would break an existing contract, a shared component, the spacing/size scale or a single-control-size rule, list it as an open question for the user rather than making a silent compromise.
 
 ## Output Format
 
@@ -40,8 +44,9 @@ Return only actionable deltas, dependencies, and open gaps:
 
 Followed by:
 1. **Bottom-up implementation order** (leaf/child components before parents)
-2. **Contracts & behaviors to preserve** (props/emits, routes, API calls, legacy JS behavior)
-3. **Integration gaps (`lacunas`) & open questions**
-4. **Legacy hits staying untouched** (shared files outside this frame's scope, with rationale), if applicable
+2. **Contracts & behaviors to preserve** (props/emits and what each omitted prop becomes, routes, API calls, legacy JS behavior)
+3. **Shared components touched** (consumers and regression cases), icon swaps and registry entries
+4. **Integration gaps (`lacunas`) & open questions**
+5. **Legacy hits staying untouched** (shared files outside this frame's scope, with rationale), if applicable
 
-Hand the completed plan to `primevue-component-build`. If the user requested comparison/planning only, stop here.
+Hand the completed plan to `primevue-component-build` (inside the `frontend-development` workflow). If the user requested comparison/planning only, stop here.

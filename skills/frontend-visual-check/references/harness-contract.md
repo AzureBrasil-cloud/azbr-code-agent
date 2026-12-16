@@ -1,6 +1,6 @@
 # Visual QA Harness Contract
 
-Reference for the Playwright visual comparison harness (`{app}/visual/`). Run all commands from the frontend app directory (`{app}`).
+Reference for the Playwright visual QA harness (`{qa-harness}`, default `{app}/visual/`). Run all commands from the frontend app directory (`{app}`). The commands below use the default `visual:` prefix; when the app keeps a visual regression suite in `{app}/visual/` and the QA harness in its own folder (conventionally `{app}/visual-qa/` with `qa:*`), substitute that prefix — e.g. `npm run qa:compare`.
 
 ## Commands
 
@@ -48,4 +48,4 @@ Reference for the Playwright visual comparison harness (`{app}/visual/`). Run al
 
 ## Determinism Defaults
 
-Chromium, pinned `fixedNow` clock (`visual/project.json`), UTC timezone, reduced motion, DPR 2 (or `DESKTOP_1X` for Figma-backed captures), external network requests and service workers blocked, all `/api/*` calls answered strictly by declared scenario mocks.
+Chromium, pinned `fixedNow` clock (`{qa-harness}/project.json`), UTC timezone, reduced motion, DPR 2 (or `DESKTOP_1X` for Figma-backed captures), external network requests and service workers blocked, all `/api/*` calls answered strictly by declared scenario mocks.
