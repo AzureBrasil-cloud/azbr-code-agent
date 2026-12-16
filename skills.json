@@ -23,11 +23,11 @@
     {
       "name": "azbr-code-agent-debugger",
       "category": "operations",
-      "summary": "Read-only diagnostics for AzBrCodeAgent Worker and Dashboard installations (local or over SSH): services, licenses, logs, workspaces, and Copilot CLI sessions.",
+      "summary": "Operate and observe AzBrCodeAgent Worker/Dashboard installations (local or over SSH): install and upgrade, status, license, logs, and ticket/PR review/grill folders, recorded runs and errors. Changes to the host only after explicit confirmation.",
       "worksWith": ["local"],
       "requires": {
-        "cliOptional": ["ssh", "jq", "curl"],
-        "notes": "Runs locally on the Worker host or remotely via read-only SSH. jq is recommended for license state and Copilot CLI events.jsonl auditing."
+        "cliOptional": ["ssh", "jq", "curl", "sqlite3"],
+        "notes": "Runs locally on the Worker host or remotely over SSH (key-based). jq is recommended for Copilot CLI event audits; sqlite3 reads the recorded runs of a default (SQLite) installation."
       }
     },
     {

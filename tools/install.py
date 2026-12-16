@@ -32,7 +32,7 @@ HOSTS = {
 
 CLI_CHECKS = [
     ("az", ["az", "--version"], "Azure CLI (required by azure-explore; optional fallback for azbr-code-agent-flow)"),
-    ("ssh", ["ssh", "-V"], "OpenSSH client (remote read-only diagnostics in azbr-code-agent-debugger)"),
+    ("ssh", ["ssh", "-V"], "OpenSSH client (remote hosts in azbr-code-agent-debugger)"),
     ("jq", ["jq", "--version"], "JSON processor (license state & Copilot CLI events.jsonl auditing)"),
     ("curl", ["curl", "--version"], "HTTP client (License Server connectivity check)"),
     ("node", ["node", "--version"], "Node.js 22+ (frontend skills, MCP servers, Copilot CLI)"),

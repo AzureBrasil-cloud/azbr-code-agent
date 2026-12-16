@@ -11,7 +11,7 @@ Every skill in [`skills/`](skills/) is standalone: you can copy a single folder 
 ├── skills.json                  # Machine-readable catalog & dependency metadata
 ├── skills/                      # Self-contained skills (copy any folder standalone)
 │   ├── azbr-code-agent-flow/    # Operate AzBrCodeAgent tickets, Grills & PR reviews in Azure DevOps
-│   ├── azbr-code-agent-debugger/# Read-only diagnostics for Worker & Dashboard hosts (local / SSH)
+│   ├── azbr-code-agent-debugger/# Operate & observe Worker/Dashboard hosts: install, status, logs, items (local / SSH)
 │   ├── azure-explore/           # Read-only Azure inspection via Azure CLI (az) + Microsoft Learn
 │   ├── agent-mode-migration/    # Switch a repository between MultiAgent and SingleAgent
 │   ├── grilling/                # Design-tree requirements interview in rounds
@@ -92,7 +92,7 @@ You can also simply copy any `skills/<name>/` folder by hand — no build step i
 | Skill | Use for | Environment | Required / Optional Dependencies |
 |---|---|---|---|
 | [`azbr-code-agent-flow`](skills/azbr-code-agent-flow/SKILL.md) | Start/answer Grills, approve plans, trigger coding (`Ready`), request PR reviews, unstick `Error` items (single or batch) | Local interactive | **Required**: Azure DevOps MCP (`@azure-devops/mcp` + Node.js/`npx`) **or** Azure CLI (`az` + `azure-devops` extension) |
-| [`azbr-code-agent-debugger`](skills/azbr-code-agent-debugger/SKILL.md) | Read-only diagnosis of Worker/Dashboard processes, license states & error codes, logs, workspaces, and Copilot CLI sessions | Local interactive | **Required**: Local shell or `ssh` (read-only). **Optional**: `jq`, `curl` |
+| [`azbr-code-agent-debugger`](skills/azbr-code-agent-debugger/SKILL.md) | Install/upgrade help and diagnosis of Worker/Dashboard hosts: status, license states & error codes, logs, ticket/PR review/grill folders, recorded runs and errors, Copilot CLI sessions | Local interactive | **Required**: Local shell or `ssh`. **Optional**: `jq`, `curl`, `sqlite3` |
 | [`agent-mode-migration`](skills/agent-mode-migration/SKILL.md) | Switch a repository between MultiAgent (custom agents) and SingleAgent (skills on the main thread), in either direction, across all four hosts | Local or Worker | None |
 | [`azure-explore`](skills/azure-explore/SKILL.md) | Read-only inspection of live Azure resources correlated with official Microsoft documentation | Local or Worker | **Required**: Azure CLI (`az`, signed in with read-only RBAC). **Optional**: Microsoft Learn MCP |
 
@@ -150,7 +150,7 @@ See [`tools/mcp/README.md`](tools/mcp/README.md) for copy-paste MCP templates co
 ## Security & Safety Guarantees
 
 - **No secrets in skills or templates.** Operational skills never print `.env` values, tokens, PATs, or license private files (`license/installation.json`, `license/refresh-token`).
-- **Read-only diagnostics.** `azbr-code-agent-debugger` and `azure-explore` never mutate remote hosts or Azure resources; they gather evidence and return exact remediation steps for an operator to execute.
+- **Observe first, confirm before changing.** `azure-explore` is read-only. `azbr-code-agent-debugger` reads freely, but runs any change on a host (start/stop/restart, install steps) only after you confirm the exact command; it never touches `license/`, never reads secrets, and never accepts tokens in chat.
 - **Explicit confirmation before external writes.** `azbr-code-agent-flow` summarizes every Azure DevOps comment, tag swap, and PR label change before applying it.
 
 ## Validating This Repository
