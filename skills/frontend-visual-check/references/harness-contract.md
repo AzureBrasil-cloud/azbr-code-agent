@@ -33,6 +33,7 @@ Reference for the Playwright visual QA harness (`{qa-harness}`, default `{app}/v
 | `result` | Requested verdict (`PASS` / `FAIL` / `BLOCKED`; downgraded automatically if evidence is incomplete) |
 | `base` | Base git ref and commit SHA |
 | `criteria` | Per-requirement pass/fail mapping |
+| `frames` | `{ "<figma node>": ["<scenario id>", …] }` — every cited Figma frame (dialog steps included) mapped to its scenarios; a frame without scenarios is `BLOCKED` |
 | `diferencas[]` | Stable `id`, `scenario`, `element`/`selector`, `expected`, `actual`, `category`, `image` |
 | `minimas[]` | Informational minor differences (anti-aliasing/sub-pixel) with rationale |
 | `bloqueios` | Untested requirements, missing prerequisites, failed commands |
@@ -49,3 +50,13 @@ Reference for the Playwright visual QA harness (`{qa-harness}`, default `{app}/v
 ## Determinism Defaults
 
 Chromium, pinned `fixedNow` clock (`{qa-harness}/project.json`), UTC timezone, reduced motion, DPR 2 (or `DESKTOP_1X` for Figma-backed captures), external network requests and service workers blocked, all `/api/*` calls answered strictly by declared scenario mocks.
+
+## QA Cycle Guards
+
+The procedure in `frontend-visual-check` applies these rules in every harness; a harness with guards also enforces them mechanically:
+
+- **Attempt cap:** at most 4 attempts per bundle (first capture + 3 correction rounds), configurable as `maxAttempts` in the harness project config.
+- **Reference lock:** a reference PNG and the expected values of its `.figma.json` are read-only after their first capture; only `explanations` change.
+- **Frame coverage:** every scenario with a `figmaNode` appears in the verdict's `frames`, and every frame in `frames` has a captured scenario.
+
+If the installed harness does not know the `frames` field or the guards, keep the rules procedurally and say so in `notes`.

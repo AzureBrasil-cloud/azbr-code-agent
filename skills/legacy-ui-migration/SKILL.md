@@ -77,7 +77,12 @@ Never raise a baseline count or add a file to the baseline to bypass a failure. 
 - `legado.restante`: remaining legacy usages in touched files with rationale
 - `legado.progresso`: remaining totals per library and any library now **READY TO REMOVE**
 
-## 6. Retire a Legacy Library (Separate Tooling Task Only)
+## Done when
+
+- Screen-only files in scope have zero legacy hits (strict convention check, when configured) and the legacy baseline went down, never up.
+- The delivery summary lists `legado.removido`, `legado.restante` (each with a reason) and `legado.progresso`.
+
+## 6. Retire a Legacy Library (Separate Tooling Task Only — `frontend-tooling`)
 
 Only when a library reaches **0 usages** across the entire codebase:
 1. Remove global imports, `<link>`/`<script>` tags, cascade-layer wrappers, and npm packages (`bootstrap`, `@popperjs/core`, `@webpixels/css`, `primeicons`, etc.).

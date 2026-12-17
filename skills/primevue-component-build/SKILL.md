@@ -31,6 +31,7 @@ Implements or updates Vue 3 + TypeScript SFCs using PrimeVue 4, Tailwind CSS v4 
    - Use design tokens for colors (`surface-*`, `text-color`, `text-muted-color`, `bg-primary`, `text-primary-contrast`) with explicit `dark:` pairs wherever tokens do not auto-invert; use `pt` for PrimeVue internals; use Tailwind v4 utilities (with postfix `!` only when needed to resolve specificity).
    - Use `@lucide/vue` icons via `#icon` / `#itemicon` / `InputIcon` slots (never legacy icon font strings).
    - Use server-side pagination for domain tables; keep DTOs in sync with backend contracts (never invent fields or ship fixture data in production).
+   - With a Figma report: one flex row/column per auto-layout container of its layout table (Fixed / Fill / Hug sizing, gap and padding from the frame), and every visible text of the frame in the DOM. Overridden state tokens are complete; a screen never restyles a shared component's metrics; on an existing screen keep the refactor invariants (see *Refactor Invariants* and *Figma Layout → CSS* in the conventions reference).
    - Delegate charts to `echarts-chart-build`, below-desktop layouts to `mobile-responsive`, and legacy library replacements (`replace` rows) to `legacy-ui-migration`.
    - When writing large files, keep individual edits concise or split complex UI into subcomponents/composables.
 6. **Validate in the frontend app directory** (the full list is *Verification* in `frontend-development`):
@@ -39,19 +40,16 @@ Implements or updates Vue 3 + TypeScript SFCs using PrimeVue 4, Tailwind CSS v4 
    - If legacy files were migrated and `legacy-baseline.json` exists, run strict convention checks on screen-only files and `npm run legacy:baseline`.
    - If shared backend/API contracts changed, run the backend build too (if applicable).
 7. **Check both themes (light and dark)** in the running app when available; otherwise explicitly list visual verification as not verified (QA belongs to the `frontend-qa` stage).
-8. **Report delivery summary** — the keys are literal; the `frontend-qa` stage and the QA harness consume them:
-   - `arquivos` — changed application files
-   - `componentes` — affected components and routes (pages, dialogs)
-   - `estados` — interactions and loading, empty, error, dialog and other requested states
-   - `larguras` — requested desktop/tablet/phone widths
-   - `figma`, `figma-cache` — Figma URL/node and the `.figma-cache/<fileKey>/<node>/` folders used
-   - `lacunas` — deviations from Figma awaiting approval, new token mappings, backend (feature-loop) gaps, unconfirmed icon pairs, QA scenario selectors your change may have broken
-   - `legado` — legacy progress, if any
-   - verification command results
+8. **Report** the components changed, the Figma node, new token mappings or shared helpers, and the deviations from Figma that need the requester's approval. End with the **delivery summary** defined in `frontend-development` (*Output*): built from `git diff --stat`, each claim citing `file:line`; its keys (`arquivos`, `componentes`, `estados`, `larguras`, `figma`, `figma-cache`, `lacunas`, `legado`) are literal because the `frontend-qa` stage and the QA harness consume them.
 
 ## Rules
 
-- Do **not** modify `vite.config.ts`, `package.json` dependencies, `tsconfig*.json`, `primevue-preset.ts` tokens, app bootstrap (`main.ts`), or MCP configs during a component task unless explicitly requested. A preset or global `pt` change is its own declared change with the whole regression suite run.
+- Do **not** modify `vite.config.ts`, `package.json` dependencies, `tsconfig*.json`, app bootstrap (`main.ts`), or MCP configs during a component task: that is `frontend-tooling` scope. Preset tokens are read-only; a preset or global `pt` change is its own declared change with the whole regression suite run.
 - Never invent prop/emit names, API endpoints, backend error codes, or file paths — read the source.
 - Never edit the visual QA harness folder or `qa-results/` — they belong to the `frontend-qa` stage. A change that breaks a QA scenario selector goes to `lacunas`.
 - Never skip Step 6 validation.
+
+## Done when
+
+- The verification script passes, every displayed state has an endpoint or a `lacunas` row, and both themes are checked (or listed as not verified).
+- The report lists the changed components, the Figma node, new token mappings and the deviations awaiting approval, and ends with the delivery summary.

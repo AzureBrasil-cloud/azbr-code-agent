@@ -21,6 +21,7 @@ Every skill in [`skills/`](skills/) is standalone: you can copy a single folder 
 │   ├── task-planner-multi-agent/  # Specialist-routed task decomposition (MultiAgent mode)
 │   ├── create-devops-ticket/    # Self-contained backend/full-stack Azure DevOps ticket draft
 │   ├── frontend-development/    # Implementation stage entry point: workflow, feature loop, verification, correction mode
+│   ├── frontend-tooling/        # Front-end platform: deps, Vite/TS config, verify, harness prereqs, MCP per host
 │   ├── figma-discovery/         # Extract Figma design specs into .figma-cache/
 │   ├── figma-refactor/          # Read-only delta plan: existing Vue UI vs. Figma discovery
 │   ├── primevue-component-build/# Build Vue 3 SFCs with PrimeVue 4, Tailwind v4 & Lucide
@@ -111,11 +112,12 @@ You can also simply copy any `skills/<name>/` folder by hand — no build step i
 
 ### Frontend Development (Vue 3 + PrimeVue 4 + Tailwind v4 + Lucide + ECharts)
 
-Frontend work runs as two separate stages: **implementation** (`frontend-development`, which loads the build skills) and **QA** (`frontend-qa`, which runs `frontend-visual-check`), with at most three correction rounds and a final code review. The implementation stage never runs QA; the QA stage never fixes code.
+Frontend work runs as two separate stages: **implementation** (`frontend-development`, which loads the build skills) and **QA** (`frontend-qa`, which runs `frontend-visual-check`), with at most three correction rounds and a final code review. The implementation stage never runs QA; the QA stage never fixes code; neither invokes the other — the orchestrator (ticket, plan or person) passes the artifacts. Tooling changes (dependencies, config, MCP) belong to `frontend-tooling`. Every frontend skill ends with a **Done when** block naming the evidence that closes it.
 
 | Skill | Use for | Environment | Required / Optional Dependencies |
 |---|---|---|---|
 | [`frontend-development`](skills/frontend-development/SKILL.md) | Entry point of the implementation stage: baseline, two analogs, feature loop (endpoint per displayed state), verification with golden-path walk, delivery summary, correction mode after QA; bundles a frontend review checklist | Local or Worker | **Required**: Node.js. Loads the build skills below per part |
+| [`frontend-tooling`](skills/frontend-tooling/SKILL.md) | Front-end platform: dependencies and upgrades, Vite/TypeScript config, verify script and convention checker, QA harness prerequisites, host integration, MCP declarations per AI host, legacy library retirement | Local or Worker | **Required**: Node.js/npm. **Optional**: Playwright + Chromium |
 | [`figma-discovery`](skills/figma-discovery/SKILL.md) | Extract Figma node specs & screenshots into `.figma-cache/` and map to design tokens | Local or Worker | **Required**: Figma MCP (OAuth remote for local, `figma-developer-mcp` + `FIGMA_API_KEY` for headless Worker) |
 | [`figma-refactor`](skills/figma-refactor/SKILL.md) | Read-only comparison and delta plan between existing UI and a Figma discovery report | Local or Worker | **Optional**: `.figma-cache/`, Node.js (`npm run legacy:report`) |
 | [`primevue-component-build`](skills/primevue-component-build/SKILL.md) | Build/restyle Vue 3 SFCs with PrimeVue 4, design tokens, Tailwind v4, and Lucide | Local or Worker | **Required**: Node.js, PrimeVue MCP (`@primevue/mcp`) |

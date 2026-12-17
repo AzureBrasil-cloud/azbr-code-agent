@@ -40,7 +40,9 @@ For each discovered agent definition:
 - Never combine subtasks across agent boundaries.
 - Never invent or reference agents not discovered in the repository (except the **Default Agent** fallback).
 - Never include unrelated testing infrastructure or deployment steps unless explicitly requested.
-- Every subtask must declare **Assigned to**, **Boundary** (includes/excludes), **Dependencies**, and a concrete **Action** (plus short **Rationale** when helpful).
+- Every subtask must declare **Assigned to**, **Boundary** (includes/excludes), **Dependencies**, a concrete **Action** (plus short **Rationale** when helpful), and a **Done when**: the artifact that proves it (a file, a command and its expected result, a report path). "Implemented" is not evidence.
+- Include every validation stage the task requests (QA, visual check, a test run) as its own subtask, assigned to the agent that owns it (e.g. a QA agent for visual QA of a frontend delivery), after the implementation it validates, with the handoff artifact (delivery summary) it needs.
+- Frontend work: at most ~8 subtasks — context (Figma discovery, the analogous screen), implementation by group of files, verification, the requested QA, review.
 
 ## Output Format
 
@@ -52,18 +54,21 @@ For each discovered agent definition:
 - **Boundary**: Includes <...>. Excludes <...>.
 - **Dependencies**: None
 - **Action**: <Concrete prompt/instructions for the assigned agent, including expected handoff artifacts and checks.>
+- **Done when**: <The file, command result or report that proves this subtask>
 
 ### Subtask 2: <Name>
 - **Assigned to**: <Discovered Agent Name, or Default Agent>
 - **Boundary**: Includes <...>. Excludes <...>.
 - **Dependencies**: Subtask 1
 - **Action**: <Concrete prompt/instructions for the assigned agent.>
+- **Done when**: <The file, command result or report that proves this subtask>
 
 ### Final Subtask: Code Review
 - **Assigned to**: <Discovered code-review agent, or Default Agent>
 - **Boundary**: Review all code, test, and documentation changes introduced by prior subtasks. No new unrequested features — only findings and verification of fixes.
 - **Dependencies**: All previous subtasks
 - **Action**: Review all changes for correctness, requirement alignment, security, performance, test coverage, and adherence to project patterns. Delegate every identified fix back to the appropriate specialist agent as a subagent, then re-verify until clean.
+- **Done when**: the review reports zero unresolved findings and the validations re-run green.
 
 ### Hard Rules
 - Every subtask in this plan MUST be executed by invoking its assigned agent as a subagent (whether a custom agent from the repository or the Default Agent). The orchestrator must not bypass delegation and implement assigned subtasks directly.

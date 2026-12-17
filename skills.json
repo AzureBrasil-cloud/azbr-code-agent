@@ -117,6 +117,16 @@
       }
     },
     {
+      "name": "frontend-tooling",
+      "category": "frontend",
+      "summary": "Front-end platform owner: dependencies and upgrades, Vite/TypeScript config, verify script and convention checker, visual QA harness prerequisites, host integration, MCP declarations per AI host, and retiring a legacy UI library.",
+      "worksWith": ["local", "worker"],
+      "requires": {
+        "cli": ["node", "npx"],
+        "notes": "Requires Node.js/npm in the target app. Optional Playwright + Chromium for the QA harness prerequisites."
+      }
+    },
+    {
       "name": "figma-discovery",
       "category": "frontend",
       "summary": "Extract Figma node specs, screenshots, and token mappings into .figma-cache/ before writing frontend code.",

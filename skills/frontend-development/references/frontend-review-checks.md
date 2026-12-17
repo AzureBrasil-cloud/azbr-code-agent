@@ -15,6 +15,21 @@ A correct folder layout is **not** evidence of coherence: it says nothing about 
   defers to the parent's Save means "Cancel" does different things on two screens.
 - Read the sibling that is **not** in the changeset. Reading file by file is how this one slips through.
 
+## Refactor and design fidelity
+
+| Check | Severity |
+|---|---|
+| Structure, classes or token overrides diverge from the analogous finished screen without an explanation | Medium |
+| Refactor invariant broken: root container classes, paging (`page`/`rows`), emits, routes or service calls changed without the ticket asking | High |
+| Class, handler or i18n key removed without a justification in the delivery summary | Medium |
+| Text visible in a cited Figma frame missing from the DOM; an `aria-label` standing in for a visible label | Medium |
+| Auto-layout row of the frame merged into one wrapping container, or Fixed/Fill/Hug sizing not followed | Low |
+| Partial state-token override (checked, hover, active, focus without the full set: background, color, content background, border) | Medium |
+| A screen restyling a shared component's metrics (row height, cell padding, paginator, control size) from outside | Medium |
+| Deviation from Figma not listed in `lacunas` | Medium |
+| Delivery summary whose files or claims do not match `git diff --stat`, or claims without `file:line` | Low |
+| Displayed state with no real endpoint and no `lacunas` dependency; no golden-path walk and no `NOT VERIFIED` line | High |
+
 ## Architecture
 
 | Check | Severity |
@@ -22,6 +37,9 @@ A correct folder layout is **not** evidence of coherence: it says nothing about 
 | Options API, or a component without `<script setup lang="ts">` | High |
 | Direct `axios`, `fetch` or `XMLHttpRequest` instead of the project's service/API layer (bypasses interceptors, auth, CSRF) | High |
 | Hardcoded user-facing string; key missing in one of the configured locales; raw backend error code shown untranslated | Medium |
+| i18n key orphaned by the change and not removed; formatting with a fixed locale string (`'pt-BR'`) instead of the active locale | Low |
+| New API call with no visible error state (and no reliance on the interceptor toast), or a duplicated error toast | Medium |
+| Dialog with a custom `#header`, or a group of controls, without an accessible name | Medium |
 | Route that needs a role or permission without the project's route guard | High |
 | Feature outside the project's feature-module layout | Medium |
 | State shared between components outside the store, or a store for state that never leaves one component | Medium |

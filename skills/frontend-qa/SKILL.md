@@ -38,12 +38,16 @@ The requirements plus the **delivery summary** of the implementation stage (`arq
 `larguras`, optional `figma`, `figma-cache`, `lacunas`), or a changed-file list. Judge from these and from this run's
 evidence, not from what you remember of the implementation. Missing input is `BLOCKED`, naming what is missing.
 
+QA can also be requested alone for an existing change: requirements plus a changed-file list are enough.
+
 ## Workflow
 
 1. Load `frontend-visual-check` (the procedure) and the project's frontend rules (what you judge against). Add
    `mobile-responsive` below desktop width, and `figma-discovery` only for what the `.figma-cache/` folder lacks.
 2. **First pass:** follow `frontend-visual-check` in full, exhaustive — every requested state and width, light and
-   dark. **Recheck after a correction:** only its *Recheck mode*, on the same run folder.
+   dark. Every Figma frame the task cites (dialog steps included) maps to at least one scenario in the verdict's
+   `frames`; a frame without one is `BLOCKED`. **Recheck after a correction:** only its *Recheck mode*, on the same
+   run folder (`QA_RUN_DIR`).
 3. A field the screen shows that no backend response DTO returns is reported under the category `backend`: a gap in
    the feature loop, not something to mock into existence.
 4. Read the verdict from `qaFindings.status` in `report.json`, not from the exit code. A harness that did not run is
@@ -62,5 +66,19 @@ evidence, not from what you remember of the implementation. Missing input is `BL
 
 If the project defines a handoff report format, use its headings and map the items above onto them.
 
-At most **three correction rounds** per delivery. Stop earlier when nothing is left, when blocked, or when a round does
-not reduce the defects, and report what remains without claiming PASS.
+## Constraints
+
+- Do not modify production code, build output, MCP config, or any instruction, agent or skill file.
+- Do not claim PASS without this run's evidence. Minimal differences alone pass; missing evidence stays `BLOCKED`.
+- If the session cannot see images, say so and judge only spec rows and `renderChecks`; never claim visual parity.
+- Do not edit a reference PNG or the expected values of a `.figma.json` after the first capture; only its
+  `explanations` change.
+- At most **4 attempts** per ticket (the first capture plus three correction rounds). Stop earlier when nothing is
+  left, when blocked, or when a round does not reduce the defects. Record what remains as FAIL or BLOCKED; never retry
+  for a PASS.
+
+## Done when
+
+- `qa-results/<run>/report.json` has a `qaFindings.status` written by the verdict command, and `verdict.json` exists.
+- Every cited frame has scenarios in `frames`; the report has every section above, with each acceptance criterion
+  mapped to a scenario or marked NOT VERIFIED.

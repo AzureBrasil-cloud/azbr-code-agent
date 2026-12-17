@@ -19,7 +19,7 @@ Owns **read-only design delta analysis**. Consumes a `figma-discovery` report (o
    - Check if the repository defines project frontend rules (e.g. `frontend.instructions.md`, `frontend-project.instructions.md`, `.claude/rules/frontend*.md`, or `AGENTS.md`).
    - Read the target components and all their consumers. Catalog behavior the Figma frame does not show: reusable child components, props/emits/slots, composables, routes, permissions, and loading/empty/error states.
    - **Legacy UI check:** if the frontend app has `legacy-baseline.json` (or legacy libraries like Bootstrap, Webpixels, PrimeIcons), run `npm run legacy:report -- <target files>` (or inspect the files directly). Classify each touched file as *screen-only*, *shared*, or *global entry point*, and record legacy JS behaviors (`data-bs-toggle`, modal instances, validation classes, meaningful icons) that must be preserved when migrating.
-2. **Compare** the full scoped tree of the discovery report against the current implementation: structure, reused building blocks, component variants, layout/responsiveness, design tokens, `pt` helpers, Lucide icons, and assets. Separate observed facts (rendered/Figma data) from source-code assumptions. Ask for a refreshed `figma-discovery` only if the cache is incomplete or stale.
+2. **Compare** the full scoped tree of the discovery report against the current implementation: structure, reused building blocks, component variants, layout/responsiveness, design tokens, `pt` helpers, Lucide icons, and assets. Cross **every row of the report's layout table** with the container that implements it (direction, gap, padding, child sizing), and every **visible text** with the DOM element or locale key that renders it — a missing text is a delta. Start from the analogous finished screen and keep the refactor invariants (root container classes, paging, emits, routes, service calls). Separate observed facts (rendered/Figma data) from source-code assumptions. Ask for a refreshed `figma-discovery` only if the cache is incomplete or stale.
 3. **Trace every change** to affected files and consumers. Classify each meaningful element as:
    - `unchanged`
    - `reuse` (existing shared component/composable)
@@ -44,9 +44,14 @@ Return only actionable deltas, dependencies, and open gaps:
 
 Followed by:
 1. **Bottom-up implementation order** (leaf/child components before parents)
-2. **Contracts & behaviors to preserve** (props/emits and what each omitted prop becomes, routes, API calls, legacy JS behavior)
+2. **Contracts & behaviors to preserve** (root container classes, paging, props/emits and what each omitted prop becomes, routes, API calls, legacy JS behavior)
 3. **Shared components touched** (consumers and regression cases), icon swaps and registry entries
 4. **Integration gaps (`lacunas`) & open questions**
 5. **Legacy hits staying untouched** (shared files outside this frame's scope, with rationale), if applicable
 
 Hand the completed plan to `primevue-component-build` (inside the `frontend-development` workflow). If the user requested comparison/planning only, stop here.
+
+## Done when
+
+- Every layout-table row and every visible text of the discovery report has a line in the delta table (`unchanged` included).
+- The contracts to preserve are listed; every shared component touched lists its consumers; every legacy icon in scope has a `replace` row.

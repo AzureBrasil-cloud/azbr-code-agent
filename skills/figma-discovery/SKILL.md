@@ -24,7 +24,8 @@ Output is a **discovery report**, not code. Hand it to `figma-refactor` (for exi
 - **MCP selection:** use the Figma server that answers in this session, from the repository or the global config. One that needs sign-in counts as unavailable when another answers; in unattended runs (AzBrCodeAgent Worker: global, non-OAuth servers only) never request or wait for a login.
 - If the server requires `create_session` first, call it. `download_figma_images`: `localPath` = the node's cache folder (relative to the repository root), file name `screenshot.png`, `pngScale` = the DPR QA will capture at (default 2). The server resolves `localPath` against its own image directory; if it refuses the path, say so instead of writing the PNG elsewhere.
 - With the API-key server, `variables.json` cannot be produced and colors arrive as raw values: map them to tokens by value (Step 5) and list any unresolved color under **open questions**.
-- No Figma server answers: stop and report it as `BLOCKED`, naming the call that failed — never proceed from a screenshot or memory, and never invent values.
+- No Figma server answers: stop and report it as `BLOCKED`, naming the call that failed — never proceed from a screenshot or memory, and never invent values. Installing or configuring a server is `frontend-tooling` scope.
+- If the session cannot see images, say so in the report and work from the node spec only; never claim visual parity from `screenshot.png`.
 
 ## Project Context Discovery
 
@@ -62,6 +63,8 @@ Every node is pulled through Figma MCP **once** and reused across agents and cor
 8. **Produce the hand-off report** (and save to `.figma-cache/<fileKey>/<nodeId>/discovery.md`):
    - Node ID, name, URL, cache folder path, and which server read it (`oauth` / `api-key`) — with `api-key`, say that colors were mapped by value without Figma variables
    - Mapped color tokens, spacing/sizing (Tailwind scale vs. arbitrary values), typography
+   - **Layout table** — one row per auto-layout container: node, direction, gap, padding, and each child's sizing (Fixed width, Fill, Hug), so every container becomes one flex row or column
+   - **Visible texts** — every text node of the frame (labels, buttons, placeholders, empty states), in order; each becomes an i18n key, never a hard-coded string
    - Icons (`@lucide/vue`, registered or to register) and exported image assets
    - Existing components to reuse/extend, PrimeVue components, and `pt` sections
    - Data-bound elements, expected endpoints, and required states (default, loading, empty, error)
@@ -75,3 +78,9 @@ Every node is pulled through Figma MCP **once** and reused across agents and cor
 - Arbitrary Tailwind values (`w-[340px]`, `gap-[14px]`) are acceptable when Figma is off Tailwind's default scale.
 - Never copy Figma-generated code verbatim.
 - Re-derive `fileKey` and `nodeId` from the current request every time.
+- Follow the design exactly. A deviation is an open question for the user, never a silent decision.
+
+## Done when
+
+- `.figma-cache/<fileKey>/<node>/discovery.md` exists with the layout table, the visible texts, the token map, the expected endpoints and the open questions; `meta.json` names the `server`.
+- Every color in the report is a token or listed as a new mapping / open question.

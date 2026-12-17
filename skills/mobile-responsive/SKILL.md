@@ -43,3 +43,7 @@ Inspect the repository's frontend rules (if present, e.g. `frontend.instructions
 ## Output
 
 Report the affected widths, any structural swaps, the chosen phone table strategy, and the covered states. Capture and touch-target measurement belong to the `frontend-qa` stage, through `frontend-visual-check` (`responsiveCheck: { minTouchTarget: 44 }` on the scenarios).
+
+## Done when
+
+- Each affected width has its layout decision (structural swap, table strategy) in the report, checked in both themes, with touch targets ≥ 44px on phones.

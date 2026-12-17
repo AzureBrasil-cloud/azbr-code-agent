@@ -38,12 +38,15 @@ The QA harness and a **visual regression suite** (snapshot tests that guard the 
 ## Evidence & Scenarios
 
 1. **Require explicit scope.** You need both requirements **and** a delivery summary (`arquivos`, `componentes`, `estados`, `larguras`, optional `figma`, `figma-cache`, `lacunas`) or a changed-file list. Missing scope → `BLOCKED`.
+   - **Frame coverage:** every Figma frame the task cites becomes at least one scenario id (plus its `-dark` sibling) — a dialog's later steps are frames too. List them in the verdict's `frames` map (`{ "<node>": ["<id>", …] }`); a cited frame with no scenario is `BLOCKED`.
+   - If the session cannot see images, say so in `notes` and judge only spec rows and `renderChecks`; never claim visual parity.
 2. **With Figma:** inspect `.figma-cache/<fileKey>/<node>/` first (usually populated by `figma-discovery`); call Figma MCP only for missing data. Reuse existing `{qa-harness}/references/<id>.png` + `<id>.figma.json` for the same node.
    - **Which Figma server:** the one that answers, identified by its tools (the rule and the tool table are in `figma-discovery`). Unattended, never request or wait for a login.
    - **API-key cache:** a cache folder written by the API-key server has no `variables.json` (`meta.json` → `"server": "api-key"`). Expected colors then come from the project's token table by value, and a color the discovery left as an open question is classified `decisao-design`, not `defeito`, until the requester answers it.
    - Save the reference PNG at the scenario's DPR, cropped to `captureSelector`: Figma `get_screenshot`, or with the API-key server `download_figma_images` with `pngScale` = the scenario's `deviceScaleFactor` (it defaults to 2) — never rescale afterwards. Save `<id>.figma.json` matching the harness's `FigmaSpec` schema; set `figmaNode`.
    - Reference PNGs are the harness's expected values and are reused across rounds (the headless Worker may not reach Figma at all): keep them versioned with the scenarios, and declare them as accepted binaries if the project's verification blocks binary files.
    - Expected values come **only** from Figma, never from the current DOM. Never promote a render to a reference.
+   - **Reference lock:** after the first capture, a scenario's reference PNG and the expected values of its `.figma.json` are read-only; only its `explanations` block may change. A reference that was still missing may be added later and is locked from then on. (Harnesses with guards refuse the next capture and downgrade the verdict to `BLOCKED` when a locked reference changes.)
    - Verify PrimeVue mappings via PrimeVue MCP when available; report as blocked if unavailable and required.
    - Missing required Figma access → `BLOCKED`: the cache lacks what the scenario needs and no Figma server answers. Name the server tried and the failing call in `bloqueios`.
 3. **Without Figma:** encode measurable text, counts, and states as `renderChecks`; document remaining visual/interaction criteria for screenshot review. Do not set `figmaNode`.
@@ -54,10 +57,10 @@ The QA harness and a **visual regression suite** (snapshot tests that guard the 
 
 ## Capture & Review
 
-1. Run `npm run visual:compare -- <ids>` (set `VISUAL_BASELINE_REF=HEAD` for uncommitted working-tree changes) and record the base ref and commit. Always pass explicit scenario IDs — omitting IDs captures the whole app.
+1. Run `npm run visual:compare -- <ids>` and record the base ref and commit. Always pass explicit scenario IDs — omitting IDs captures the whole app. The first capture creates the bundle; **every later capture of the ticket sets `QA_RUN_DIR=<bundle>`** so attempts append to it. With Figma, Figma is the expected value and the base commit is context; the base comparison decides only without Figma or when a shared component changed (set `VISUAL_BASELINE_REF=HEAD` for uncommitted working-tree changes).
 2. Inspect economically: check section diffs and crops (`visual:crop`, `visual:measure`) before opening full screenshots. Never write ad-hoc Playwright scripts when `visual:measure` suffices.
 3. Review screenshots, the `previous | current | Figma` triptych, spec checks, `<id>.requirements.json`, and `<id>.responsive.json`.
-4. Classify **every** failing/missing/dynamic item in `explanations` until `nao-classificado` is `0`. Valid categories: `defeito`, `decisao-design`, `backend`, `artefato-harness`, `intencional`, `conteudo-dinamico`. Explanations never alter expected values.
+4. Classify **every** failing/missing/dynamic item in `explanations` until `nao-classificado` is `0`. Valid categories: `defeito`, `decisao-design`, `backend`, `artefato-harness`, `intencional`, `conteudo-dinamico`. `conteudo-dinamico` must name the fixture field that varies; without one it is a `defeito`. Explanations never alter expected values. A mismatch percentage alone is not a verdict.
 5. Run convention checks (`npm run check:conventions -- <changed files>` if configured) and inspect dark-mode contrast directly on captures.
 
 ### Recheck Mode (Correction Rounds)
@@ -68,6 +71,8 @@ Given an existing bundle path and a correction summary, run only this fast loop 
 2. Read the printed JSON and inspect **only** images listed in `abrir[]`.
 3. Classify `persiste` and `novas` items in `verdictDraft`, then run `npm run visual:verdict -- <verdictDraft> <bundle>`.
 4. Return `qaFindings.status`, the bundle path, and any remaining `defeito` IDs.
+
+**Attempt cap:** a ticket has at most **4 attempts** — the first capture plus 3 correction rounds. Do not start a fifth (harnesses with guards refuse it via `maxAttempts`); record what remains as `FAIL` or `BLOCKED` and never retry for a `PASS`.
 
 ### Optional Live-App Checks
 
@@ -80,7 +85,7 @@ For end-to-end flows requiring a real backend (create/edit/delete persistence, s
 
 ## Verdict & Finalization
 
-Write the verdict JSON (`criteria`, `diferencas`, `minimas`, `bloqueios`, `notes`) and run:
+Write the verdict JSON (`criteria`, `frames`, `diferencas`, `minimas`, `bloqueios`, `notes`) and run:
 
 ```bash
 npm run visual:verdict -- <verdict.json> <bundle>
@@ -91,4 +96,10 @@ Always read `qaFindings.status` in `report.json` (not just the exit code): the C
 - **One bundle per ticket:** reuse the initial bundle via `QA_RUN_DIR=<bundle>` so correction rounds append `attempt-02`, `attempt-03`, etc.
 - **Finalizing for delivery (once, after the final verdict):** `npm run visual:finalize -- <bundle>` prunes unlinked scratch files, preserves `findings.md`, `report.json`, `index.html`, `verdict.json`, `recheck-summary.json`, and linked images, and stages them (`git add -f`). Do not finalize until the final round completes.
 
-Return: `status` (`PASS` / `FAIL` / `BLOCKED`), base ref/commit, bundle path, `findings.md` path, `index.html` path, and any remaining `defeito` items.
+Return: `status` (`PASS` / `FAIL` / `BLOCKED`), base ref/commit, bundle path, `findings.md` path, `index.html` path, and any remaining `defeito` items. New measurement traps go to the harness's learnings notes (e.g. `{qa-harness}/LEARNINGS.md`), if it keeps them.
+
+## Done when
+
+- `report.json` has a `qaFindings.status` written by the verdict command, and `nao-classificado` is zero.
+- Every cited Figma frame maps to scenarios in `frames`, each with a dark sibling.
+- The return names the status, the bundle path, `findings.md`, `index.html` and the open `defeito` ids.

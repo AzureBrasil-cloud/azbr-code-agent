@@ -35,6 +35,10 @@ Read the repository's frontend rules if present (`frontend-project.instructions.
   `frontend-visual-check`; this stage may record and run the regression suite but never touches the QA harness;
 - the project's change policies (triage, premise check, handoff format), if any.
 
+The shared stack conventions (tokens, dark pairs, complete state overrides, shared-component metrics, dialogs, refactor
+invariants, Figma layout → CSS, localization) are in `primevue-component-build`'s `references/frontend-conventions.md`;
+project rules override them.
+
 If the repository contains more than one frontend app, state which one the change targets before implementing.
 
 ## Workflow
@@ -46,16 +50,18 @@ A trivial change (label, CSS tweak, single-line fix) goes straight to steps 7 to
 2. **Premise check.** Acceptance criteria are copied verbatim; technical claims in the ticket ("the endpoint already
    returns X", "the component supports Y") are hypotheses — confirm each in the code before relying on it, and record
    any that turned out false.
-3. **Load the skills** for the part you are changing — *Which skill* below.
+3. **Load the skills** for the part you are changing — *Which skill* below. With a Figma URL, `figma-discovery` then
+   `figma-refactor` (mandatory when the UI already exists). If the session cannot see images, say so and work from the
+   node spec only; never claim visual parity.
 4. **Coherence check** — *Two analogs* below. Full for a new feature module, store, shared component or route family;
    light (the module's structure is preserved) for a local change.
 5. **Feature loop** — the table in *Feature loop* below. A row with no endpoint stops the work.
 6. **Regression baseline** (only if the project has a visual regression suite): record the snapshot of every component
    whose look will change **before** touching it, adding a case for it first when it has none.
-7. **Implement.**
+7. **Implement**, then **wire it in**: a new page = route + navigation entry + strings in every locale file; a DTO
+   change = frontend types (the backend side is a dependency).
 8. **Verify** — see *Verification*. Fix and re-run until green.
-9. **Report** — files grouped by feature module, verification evidence, open items, plus the **delivery summary** of
-   `primevue-component-build` when the work goes on to visual QA.
+9. **Report** — see *Output*.
 
 ## Which skill
 
@@ -67,6 +73,7 @@ A trivial change (label, CSS tweak, single-line fix) goes straight to steps 7 to
 | Charts | `echarts-chart-build` (or the chart library the closest analog already uses) |
 | A screen that still carries legacy UI libraries (Bootstrap, Webpixels, PrimeIcons…) | `legacy-ui-migration` |
 | Judging the delivery | `frontend-qa`, as its own stage after this one |
+| Dependencies, Vite/TS config, verify scripts, harness prerequisites, MCP config | `frontend-tooling` — not this stage; report the need in `lacunas` |
 
 ## Two analogs, both required
 
@@ -130,8 +137,27 @@ npm run check:conventions -- <changed files>           # if the project has a co
 - **Walk the golden path in a browser** for any visible change (dev server plus backend), reopening the page to confirm
   the state persisted. Build and type-check are blind to the frontend↔API seam. If you cannot, write *"Manual smoke
   test was NOT run: &lt;reason&gt;."* and mark the criteria that depend on it `NOT VERIFIED`.
+- **Refactor invariants:** read `git diff` against the base and justify every removed class, handler or i18n key.
 - Do not invent a test framework the project does not have; use the ones it has.
 - Before handing off, self-check the diff against [references/frontend-review-checks.md](references/frontend-review-checks.md).
+
+## Output
+
+Report files created/modified (grouped by feature module), Figma node(s), new token mappings, shared helpers reused or
+extracted, the verification results, the golden-path walk (or the `NOT VERIFIED` line), and open items. End with the
+**delivery summary** for the `frontend-qa` stage, built from `git diff --stat`; every claim ("service extended",
+"dialog has N steps") cites `file:line`. The keys are literal; QA and the harness consume them:
+
+- `arquivos` — changed application files (every file in `git diff --stat`).
+- `componentes` — affected components and routes (pages, dialogs).
+- `estados` — interactions and loading, empty, error, dialog and other requested states.
+- `larguras` — requested desktop/tablet/phone widths.
+- `figma` — URL and node, when supplied; otherwise absent.
+- `figma-cache` — the `.figma-cache/<fileKey>/<node>/` folders used, so QA reuses them.
+- `lacunas` — feature-loop (backend) gaps, missing tokens, deviations from Figma awaiting approval, unconfirmed icon
+  pairs, false ticket premises, defaults taken in an unattended run, missing tooling (`frontend-tooling`), QA scenario
+  selectors the change may have broken.
+- `legado` — only when the screen had legacy usages: `removido`, `restante` (with reason), `progresso` per library.
 
 ## Correction mode (after `frontend-qa`)
 
@@ -142,11 +168,12 @@ Figma calls, no `minimas[]` polish, no scope growth.
 
 Empty, loading and error behaviour; which module owns the change; which role sees it; whether to reuse a shared
 component or introduce one; eager, lazy or paginated loading. In an unattended run (AzBrCodeAgent Worker), take the
-safest default and list it under Open items instead of waiting.
+safest default and list it under `lacunas` instead of waiting.
 
 ## Do not
 
-- Add an npm package without approval. Say in the report whether the lockfile changed.
+- Install a package or change the lockfile, Vite/TS config or MCP config: that is `frontend-tooling` scope — a
+  `lacunas` item here.
 - Run the visual QA harness or edit its folder or `qa-results/`: they belong to `frontend-qa`.
 - Mix layers in one step: backend files belong to a backend subtask.
 
@@ -154,3 +181,11 @@ safest default and list it under Open items instead of waiting.
 
 Update the project's frontend docs when the change adds a feature module, shared composable, store or shared
 component, or alters a documented convention (only if the project maintains such docs).
+
+## Done when
+
+- The verification command passes and its last lines are in the report; baseline failures (if any) are named.
+- Every displayed piece of state has an endpoint row in the feature loop, or a `lacunas` dependency.
+- The golden path was walked in both themes, or the report says `NOT VERIFIED` with the reason.
+- The delivery summary lists every file in `git diff --stat` and cites `file:line` for each claim.
+- Removed classes, handlers and i18n keys are justified; deviations from Figma are in `lacunas`.

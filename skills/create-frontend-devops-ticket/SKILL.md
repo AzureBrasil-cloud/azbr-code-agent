@@ -118,7 +118,7 @@ Stage `frontend-development`:
 ## Acceptance Criteria
 - [ ] <Verifiable criterion per requirement above>
 - [ ] PrimeVue APIs verified via MCP (or recorded as blocked in Observations).
-- [ ] Figma parity confirmed *(only with a Figma URL)*.
+- [ ] Figma parity confirmed: every cited frame has a QA scenario, its layout table is followed and its visible texts are rendered *(only with a Figma URL)*.
 - [ ] Visual QA `findings.md` reports no remaining `defeito` *(only if the harness exists)*.
 - [ ] Legacy UI: convention check passes on migrated screen-only files, `legacy-baseline.json` lowered via `npm run legacy:baseline`, `legado.restante` documented *(only when applicable)*.
 - [ ] Every row of the feature-loop table is served by a real endpoint, or listed as a backend dependency in Observations.
@@ -132,14 +132,14 @@ Include this orchestration contract in the ticket, adapting only stages whose to
 
 0. Search project docs once up front and pass the relevant paths downstream. With a Figma URL, populate `.figma-cache/` once and pass that cache path to every later stage.
 1. **Implement** (`frontend-development`, which loads `primevue-component-build` and the other build skills): deliver code, a passing verification, and the structured delivery summary.
-2. **Visual QA** (`frontend-qa`, running `frontend-visual-check`, if the harness is installed): exhaustive first pass over every requested state, width, and light/dark theme → `qa-results/<run>/findings.md` and `index.html`.
+2. **Visual QA** (`frontend-qa`, running `frontend-visual-check`, if the harness is installed) with the requirements and the delivery summary — without a summary QA does not start: exhaustive first pass over every requested state, width, and light/dark theme, with every cited Figma frame (dialog steps included) mapped to a scenario → `qa-results/<run>/findings.md`, `verdict.json` and `index.html`. QA can also be requested alone for an existing change with requirements and a changed-file list.
 3. **Correct:** feed back **only** non-minimal `defeito` items (never `minimas[]`) to `frontend-development` in correction mode, then `frontend-qa` in **recheck mode** (`npm run visual:recheck -- <run>`, or the project's QA prefix) on the **same** bundle.
-4. **Hard cap: at most 3 correction rounds.** Stop early when zero defects remain, when blocked, or when a round fails to reduce defects. Record remaining issues under **Observations** — never claim `PASS`.
+4. **Hard cap: at most 3 correction rounds** (4 QA attempts in total). Stop early when zero defects remain (minimal-only findings included), when blocked, or when a round fails to reduce defects. Record remaining issues under **Observations** — never claim `PASS`.
 5. `lacunas` items (deviations from Figma, new token mappings, unconfirmed icon pairs) go to the requester for approval; approved mappings are recorded in the project's token table in the same change. Update project docs once after the final round (if the project maintains docs).
 6. **Final code review** of the diff and the ticket: the repository's code-review skill or agent if it has one; otherwise a review on the main thread against `frontend-development`'s `references/frontend-review-checks.md`. Fixes go back to `frontend-development`; review again until no finding remains.
 7. On authorized delivery only: finalize the report once (`npm run visual:finalize -- <run>`), commit code + the ticket file (Observations updated) + staged report, and link `index.html` and `findings.md` in the PR. Screenshots outside the finalized bundle stay local.
 
-Preserve stage boundaries whether running with specialist subagents (`frontend-agent` ↔ `frontend-development`, `qa-agent` ↔ `frontend-qa`) or sequentially in a single-agent session: the implementation stage never runs QA, the QA stage never fixes code, the review never edits. The ticket, delivery summary and `findings.md` carry the state between stages, so a round can start in a fresh session. Never hardcode a model name in the ticket.
+Preserve stage boundaries whether running with specialist subagents (`frontend-agent` ↔ `frontend-development`, `qa-agent` ↔ `frontend-qa`) or sequentially in a single-agent session: the implementation stage never runs QA, the QA stage never fixes code, the review never edits. Neither stage skill invokes the other: the orchestrator (this ticket's executor) loads each stage in turn and passes the artifacts between them. The ticket, delivery summary and `findings.md` carry the state between stages, so a round can start in a fresh session. Never hardcode a model name in the ticket.
 
 ## 4. Validate Before Saving
 
@@ -148,7 +148,7 @@ Preserve stage boundaries whether running with specialist subagents (`frontend-a
 - Scope is frontend-only; the feature-loop table is present and every backend gap is listed as a dependency.
 - Work-item acceptance criteria (if any) are copied verbatim.
 - Figma and PrimeVue handling is truthful (used, or recorded as unavailable).
-- The bounded cycle is present with the 3-round cap and the final code review.
+- The bounded cycle is present with the 3-round cap, frame coverage and the final code review.
 - The file is saved in the tickets folder (*Ticket File*), with the work item id in the slug when one exists.
 - No secrets, tokens, or `.env` values appear in the file.
 

@@ -66,3 +66,8 @@ If the project already provides a shared ECharts composable (e.g. `useECharts.ts
 - Every chart lives in the shared charts folder — never write a one-off inline ECharts setup inside a page.
 - Never introduce a second charting library without explicit user approval.
 - Never hardcode theme-sensitive chart colors.
+
+## Done when
+
+- The project's verification script passes; the chart lives in the shared charts folder with tree-shaken imports.
+- The chart re-renders on data and theme change, resizes with its container, disposes on unmount, and shows an explicit empty/loading overlay — checked in both themes (or listed as not verified).

@@ -24,7 +24,9 @@ None. Pure planning workflow; read-only on the repository unless the user explic
 
 ## Rules
 
-- Keep every subtask focused with explicit **Boundary** (includes/excludes), **Dependencies**, optional **Skills** (only if relevant skills exist in the repository), and concrete **Action** (including build/test checks appropriate to that layer).
+- Keep every subtask focused with explicit **Boundary** (includes/excludes), **Dependencies**, optional **Skills** (only if relevant skills exist in the repository), concrete **Action** (including build/test checks appropriate to that layer), and a **Done when**: the artifact that proves it (a file, a command and its expected result, a report path). "Implemented" is not evidence.
+- Include every validation stage the task requests (QA, visual check, a test run) as its own subtask under the skill that owns it (e.g. `frontend-qa` for visual QA of a frontend delivery), after the implementation it validates.
+- Frontend work: at most ~8 subtasks — context (Figma discovery, the analogous screen), implementation by group of files, verification, the requested QA, review. A documentation update is one subtask at the end, not one per step.
 - Order subtasks strictly so prerequisites complete first.
 - **Never** assign custom agents or plan subagent delegation.
 - **Always** end the subtask list with `### Final Subtask: Code Review` instructing the executor to load the repository's code-review skill (if one exists) or perform a thorough standard review on the main thread, fix every issue found, and re-validate.
@@ -40,17 +42,20 @@ None. Pure planning workflow; read-only on the repository unless the user explic
 - **Dependencies**: None
 - **Skills**: `<applicable skill name, or None>`
 - **Action**: <Concrete implementation and validation steps.>
+- **Done when**: <The file, command result or report that proves this subtask>
 
 ### Subtask 2: <Name>
 - **Boundary**: Includes <...>. Excludes <...>.
 - **Dependencies**: Subtask 1
 - **Skills**: `<applicable skill name, or None>`
 - **Action**: <Concrete implementation and validation steps.>
+- **Done when**: <The file, command result or report that proves this subtask>
 
 ### Final Subtask: Code Review
 - **Boundary**: Review all code, test, and documentation changes introduced by prior subtasks and fix every issue found. No new unrequested features.
 - **Dependencies**: All previous subtasks
 - **Action**: Review all changes for correctness, requirement alignment, architecture/patterns, security, performance, test coverage, and documentation parity. If the repository defines a code-review skill, load and execute it directly on the main thread rather than substituting an ad-hoc review; otherwise perform a thorough standard review. Fix every issue found and re-validate.
+- **Done when**: the review reports zero unresolved findings and the validations re-run green.
 
 ### Hard Rules
 - Execute every subtask yourself sequentially on the main thread, respecting its scope, boundaries, and dependencies.
